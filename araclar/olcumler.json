@@ -1,0 +1,755 @@
+[
+ {
+  "id": "cohere",
+  "depo": "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01",
+  "surum": "156a470cf08eefe706a0004f3c52d9ee567ca7a0",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 207437,
+    "sha256": "013ede043ae2480e3a9205cc34550d9686100cc682bacc90f702facdfbb93035"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder.int8.onnx",
+    "ad": "encoder.int8.onnx",
+    "boyut": 3090822,
+    "sha256": "cf704f8cfa90e3f0a76f9ffc05998bdf00ba9ae983192c14a85a3a5eb008b367"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder.int8.onnx",
+    "ad": "decoder.int8.onnx",
+    "boyut": 153250705,
+    "sha256": "8372ca6c8ff4db8b916ca3592f5c757a715e691b9edec751ba19b29fc854baf9"
+   },
+   {
+    "rol": "ek0",
+    "yol": "encoder.int8.onnx.data",
+    "ad": "encoder.int8.onnx.data",
+    "boyut": 2731503072,
+    "sha256": "bcf1b7148c8518ae52df1ad2d2fc2b4e89261ea23e6c874eef1d9f55bcbaa4a3"
+   }
+  ],
+  "olcum": {
+   "ar": {
+    "wer": 12.3,
+    "hiz": 3.7
+   }
+  },
+  "bellek": 3738
+ },
+ {
+  "id": "gigaam-coklu",
+  "depo": "Gramjr/GigaAM-Multilingual-v2-sherpa-onnx",
+  "surum": "6e65549410d0638bb58e03bdb19a282a0f5de644",
+  "lisans": "mit",
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 40401,
+    "sha256": "0d6873073f5ba056dcd2ecd57654f27ff84c2474c7b399b6d39a9dfecdf533f1"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder.int8.onnx",
+    "ad": "encoder.int8.onnx",
+    "boyut": 778007002,
+    "sha256": "585ae4b58d7b6b3a9da7c6752f67202b34cbf404135cfa07df824de23b392b48"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder.onnx",
+    "ad": "decoder.onnx",
+    "boyut": 8442691,
+    "sha256": "b8485b15e2fa8b77b7d025549ca2a800bc7feacf4fb6dcc364ada2aa34e95a83"
+   },
+   {
+    "rol": "joiner",
+    "yol": "joiner.onnx",
+    "ad": "joiner.onnx",
+    "boyut": 6895177,
+    "sha256": "1f395c76684655825f62a5f0e08d1edb1c6066333b0f64b730958f3b682506fc"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 7.6,
+    "hiz": 4.8
+   },
+   "ru": {
+    "wer": 2.4,
+    "hiz": 4.8
+   }
+  },
+  "bellek": 1280
+ },
+ {
+  "id": "gigaam-ru",
+  "depo": "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16",
+  "surum": "a6039be7cee829a9044a69ac0ebaf1c191217c97",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 13354,
+    "sha256": "39abae20e692998290c574e606f11a9edef2902a1995463fcff63d1490cf22b7"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder.int8.onnx",
+    "ad": "encoder.int8.onnx",
+    "boyut": 224570820,
+    "sha256": "369f35a71bf288d3b8e0391fabd8dba5f2314088d440bca474056b7b4b6e66bf"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder.onnx",
+    "ad": "decoder.onnx",
+    "boyut": 4600132,
+    "sha256": "38fc7475443ea2a26f63211ca350f73ac50fff824ab7a3876ee2bd610c53bbc4"
+   },
+   {
+    "rol": "joiner",
+    "yol": "joiner.onnx",
+    "ad": "joiner.onnx",
+    "boyut": 2712896,
+    "sha256": "602ff7017a93311aad34df1437c8d7f49911353c13d6eae7a6ee7b041339465c"
+   }
+  ],
+  "olcum": {
+   "ru": {
+    "wer": 3.7,
+    "hiz": 27.1
+   }
+  },
+  "bellek": 468
+ },
+ {
+  "id": "gigaam-uz",
+  "depo": "Alex13/sherpa-onnx-gigaam-uzbek-600m",
+  "surum": "b53434a0b06418831dbc1cec73d6b851054f593d",
+  "lisans": "mit",
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 411,
+    "sha256": "2022129a0c61784d4a1838da59e5875f9b29d2c6ad12413cbedc98632f98710f"
+   },
+   {
+    "rol": "model",
+    "yol": "model.int8.onnx",
+    "ad": "model.int8.onnx",
+    "boyut": 591649160,
+    "sha256": "8bff17ef8d7da04369a559b99b71c1155a90fc604d35d84c6d4e44159c1b0873"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 14.4,
+    "hiz": 13.9
+   }
+  },
+  "bellek": 983
+ },
+ {
+  "id": "moonshine-ar",
+  "depo": "csukuangfj2/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27",
+  "surum": "00c1062f1b70e4da96658486f4fd79552d8bc22b",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 549350,
+    "sha256": "2870d843e14c1e187bf1913a521562a63b53933814bd7f2145120468f494a049"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder_model.ort",
+    "ad": "encoder_model.ort",
+    "boyut": 31326824,
+    "sha256": "68e50ebe0317ce909f098044a5dda2a76e6b86dc882829a317771fbafc5826ae"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder_model_merged.ort",
+    "ad": "decoder_model_merged.ort",
+    "boyut": 109424552,
+    "sha256": "8f272cb50818e28ad86bbffc21e1450a4d57155e95f099ca6a236f38f4d9eafb"
+   }
+  ],
+  "olcum": {
+   "ar": {
+    "wer": 12.3,
+    "hiz": 8.6
+   }
+  },
+  "bellek": 402
+ },
+ {
+  "id": "moonshine-en",
+  "depo": "csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
+  "surum": "8f4d6c58c03d40bcea40043bb7120a878f2bbef6",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 549350,
+    "sha256": "2870d843e14c1e187bf1913a521562a63b53933814bd7f2145120468f494a049"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder_model.ort",
+    "ad": "encoder_model.ort",
+    "boyut": 31326816,
+    "sha256": "7c66495948d0d08ec1af454cd4b5514862ae6511e94712a60e6d83eaec8dc8cf"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder_model_merged.ort",
+    "ad": "decoder_model_merged.ort",
+    "boyut": 109424400,
+    "sha256": "d9d7b333af34bc552580576ddcf248a1c6c839e0d3b43b09afb9376ed009899d"
+   }
+  ],
+  "olcum": {},
+  "bellek": 65
+ },
+ {
+  "id": "omni-1b",
+  "depo": "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+  "surum": "5243e02858d1428b8fbeeb5f7f1cc6fccf4d9433",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 90630,
+    "sha256": "7d99997ef207ff14c2cfe825f2aa037528ea250113cc3c6392bfe49326884ba6"
+   },
+   {
+    "rol": "model",
+    "yol": "model.int8.onnx",
+    "ad": "model.int8.onnx",
+    "boyut": 1032239439,
+    "sha256": "8af72da192fc2c8567c328d4f8059bdf47f182a0369077893c295ef39740c637"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 28.8,
+    "hiz": 2.4
+   },
+   "tr": {
+    "wer": 10.5,
+    "hiz": 2.4
+   },
+   "ar": {
+    "wer": 9.0,
+    "hiz": 2.4
+   },
+   "ru": {
+    "wer": 14.2,
+    "hiz": 2.4
+   }
+  },
+  "bellek": 2170
+ },
+ {
+  "id": "omni-300m",
+  "depo": "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
+  "surum": "6abf1ece20cd2308bdb7d13cd78ec1c44fa4c094",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 86423,
+    "sha256": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31"
+   },
+   {
+    "rol": "model",
+    "yol": "model.int8.onnx",
+    "ad": "model.int8.onnx",
+    "boyut": 365352120,
+    "sha256": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 40.6,
+    "hiz": 5.1
+   },
+   "tr": {
+    "wer": 28.9,
+    "hiz": 5.1
+   },
+   "ar": {
+    "wer": 15.5,
+    "hiz": 5.4
+   },
+   "ru": {
+    "wer": 27.7,
+    "hiz": 5.2
+   }
+  },
+  "bellek": 1210
+ },
+ {
+  "id": "parakeet",
+  "depo": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+  "surum": "1b9656b62082e659d631466eedad15e7fa75b2e0",
+  "lisans": "cc-by-4.0",
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 93939,
+    "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder.int8.onnx",
+    "ad": "encoder.int8.onnx",
+    "boyut": 653312901,
+    "sha256": "75746d7d8c3c386eb12e4a853f97bc821c577f2635aba078777ed3466c5dfd2f"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder.int8.onnx",
+    "ad": "decoder.int8.onnx",
+    "boyut": 11845274,
+    "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5"
+   },
+   {
+    "rol": "joiner",
+    "yol": "joiner.int8.onnx",
+    "ad": "joiner.int8.onnx",
+    "boyut": 6355277,
+    "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98"
+   }
+  ],
+  "olcum": {
+   "ru": {
+    "wer": 6.1,
+    "hiz": 20.6
+   }
+  },
+  "bellek": 1550
+ },
+ {
+  "id": "qwen3",
+  "depo": "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+  "surum": "68818b2313fe77bd06f6a7c5068ff3ef59d02b8a",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "conv",
+    "yol": "conv_frontend.onnx",
+    "ad": "conv_frontend.onnx",
+    "boyut": 44148281,
+    "sha256": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e"
+   },
+   {
+    "rol": "encoder",
+    "yol": "encoder.int8.onnx",
+    "ad": "encoder.int8.onnx",
+    "boyut": 182491662,
+    "sha256": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9"
+   },
+   {
+    "rol": "decoder",
+    "yol": "decoder.int8.onnx",
+    "ad": "decoder.int8.onnx",
+    "boyut": 755914231,
+    "sha256": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771"
+   },
+   {
+    "rol": "tk:merges.txt",
+    "yol": "tokenizer/merges.txt",
+    "ad": "tokenizer/merges.txt",
+    "boyut": 1671853,
+    "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+   },
+   {
+    "rol": "tk:tokenizer_config.json",
+    "yol": "tokenizer/tokenizer_config.json",
+    "ad": "tokenizer/tokenizer_config.json",
+    "boyut": 12487,
+    "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+   },
+   {
+    "rol": "tk:vocab.json",
+    "yol": "tokenizer/vocab.json",
+    "ad": "tokenizer/vocab.json",
+    "boyut": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   }
+  ],
+  "olcum": {
+   "tr": {
+    "wer": 30.7,
+    "hiz": 2.8
+   },
+   "ar": {
+    "wer": 21.3,
+    "hiz": 2.9
+   },
+   "ru": {
+    "wer": 13.5,
+    "hiz": 2.9
+   }
+  },
+  "bellek": 2923
+ },
+ {
+  "id": "sensevoice",
+  "depo": "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+  "surum": "355f4d4884d8afd08aef04b9007a8556d7b463b2",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tokens.txt",
+    "ad": "tokens.txt",
+    "boyut": 315894,
+    "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"
+   },
+   {
+    "rol": "model",
+    "yol": "model.int8.onnx",
+    "ad": "model.int8.onnx",
+    "boyut": 237115547,
+    "sha256": "12ca1a2ae7ecf3e0019ef2822307ee0b5cadc9196569e379b4c4026f8205276d"
+   }
+  ],
+  "olcum": {},
+  "bellek": 65
+ },
+ {
+  "id": "tinyasr",
+  "olcum": {
+   "uz": {
+    "wer": 37.8,
+    "hiz": 39.0
+   },
+   "tr": {
+    "wer": 6.1,
+    "hiz": 40.4
+   },
+   "ar": {
+    "wer": 6.8,
+    "hiz": 36.0
+   },
+   "ru": {
+    "wer": 6.4,
+    "hiz": 47.7
+   }
+  },
+  "bellek": 44
+ },
+ {
+  "id": "whisper-base",
+  "depo": "csukuangfj/sherpa-onnx-whisper-base",
+  "surum": "bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "base-tokens.txt",
+    "ad": "base-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "base-encoder.int8.onnx",
+    "ad": "base-encoder.int8.onnx",
+    "boyut": 29120534,
+    "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11"
+   },
+   {
+    "rol": "decoder",
+    "yol": "base-decoder.int8.onnx",
+    "ad": "base-decoder.int8.onnx",
+    "boyut": 130672026,
+    "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 113.3,
+    "hiz": 5.4
+   },
+   "tr": {
+    "wer": 36.8,
+    "hiz": 7.5
+   },
+   "ar": {
+    "wer": 43.2,
+    "hiz": 6.3
+   },
+   "ru": {
+    "wer": 21.6,
+    "hiz": 8.3
+   }
+  },
+  "bellek": 756
+ },
+ {
+  "id": "whisper-large-v3",
+  "depo": "csukuangfj/sherpa-onnx-whisper-large-v3",
+  "surum": "2a6507094dd6020d939d78e3f1834a1d06267fca",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "large-v3-tokens.txt",
+    "ad": "large-v3-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "large-v3-encoder.int8.onnx",
+    "ad": "large-v3-encoder.int8.onnx",
+    "boyut": 766671985,
+    "sha256": "d531cf17248acc43e8c09b472a0877055e770877857a5332fc1304b36534ec85"
+   },
+   {
+    "rol": "decoder",
+    "yol": "large-v3-decoder.int8.onnx",
+    "ad": "large-v3-decoder.int8.onnx",
+    "boyut": 1008265203,
+    "sha256": "ebc6bfd88e162a46cb3edee8a7e727e1dcbc65cabecb19e2573695e4d495e1af"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 89.6,
+    "hiz": 0.5
+   },
+   "tr": {
+    "wer": 6.9,
+    "hiz": 0.6
+   },
+   "ar": {
+    "wer": 11.0,
+    "hiz": 0.4
+   },
+   "ru": {
+    "wer": 3.0,
+    "hiz": 0.5
+   }
+  },
+  "bellek": 5441
+ },
+ {
+  "id": "whisper-medium",
+  "depo": "csukuangfj/sherpa-onnx-whisper-medium",
+  "surum": "8c31d28503847560985df21f90e14f0c736e075e",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "medium-tokens.txt",
+    "ad": "medium-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "medium-encoder.int8.onnx",
+    "ad": "medium-encoder.int8.onnx",
+    "boyut": 374196283,
+    "sha256": "1c54582b4d829de0089f6cb63bbbdb3bf7555398bacaf855fbecf1a84dfd193e"
+   },
+   {
+    "rol": "decoder",
+    "yol": "medium-decoder.int8.onnx",
+    "ad": "medium-decoder.int8.onnx",
+    "boyut": 571059257,
+    "sha256": "595d00a338a365a7bfa0ca7f296cabc639583bef770ab6130df90f49a6412747"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 102.2,
+    "hiz": 0.5
+   },
+   "tr": {
+    "wer": 9.7,
+    "hiz": 0.7
+   },
+   "ar": {
+    "wer": 13.2,
+    "hiz": 0.5
+   },
+   "ru": {
+    "wer": 8.1,
+    "hiz": 0.8
+   }
+  },
+  "bellek": 3254
+ },
+ {
+  "id": "whisper-small",
+  "depo": "csukuangfj/sherpa-onnx-whisper-small",
+  "surum": "8f3c18b358db4d1f2fc1eae49d75cd20989e4309",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "small-tokens.txt",
+    "ad": "small-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "small-encoder.int8.onnx",
+    "ad": "small-encoder.int8.onnx",
+    "boyut": 112442483,
+    "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9"
+   },
+   {
+    "rol": "decoder",
+    "yol": "small-decoder.int8.onnx",
+    "ad": "small-decoder.int8.onnx",
+    "boyut": 262226114,
+    "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 102.2,
+    "hiz": 3.4
+   },
+   "tr": {
+    "wer": 19.9,
+    "hiz": 4.3
+   },
+   "ar": {
+    "wer": 25.8,
+    "hiz": 3.2
+   },
+   "ru": {
+    "wer": 9.8,
+    "hiz": 4.5
+   }
+  },
+  "bellek": 1390
+ },
+ {
+  "id": "whisper-tiny",
+  "depo": "csukuangfj/sherpa-onnx-whisper-tiny",
+  "surum": "65176e2deb88badc814a94058666cadccc29b61c",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "tiny-tokens.txt",
+    "ad": "tiny-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "tiny-encoder.int8.onnx",
+    "ad": "tiny-encoder.int8.onnx",
+    "boyut": 12937772,
+    "sha256": "d24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434"
+   },
+   {
+    "rol": "decoder",
+    "yol": "tiny-decoder.int8.onnx",
+    "ad": "tiny-decoder.int8.onnx",
+    "boyut": 89855401,
+    "sha256": "d2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 147.1,
+    "hiz": 10.2
+   },
+   "tr": {
+    "wer": 65.0,
+    "hiz": 11.9
+   },
+   "ar": {
+    "wer": 64.5,
+    "hiz": 9.4
+   },
+   "ru": {
+    "wer": 37.2,
+    "hiz": 13.6
+   }
+  },
+  "bellek": 514
+ },
+ {
+  "id": "whisper-turbo",
+  "depo": "csukuangfj/sherpa-onnx-whisper-turbo",
+  "surum": "2ca6ff69fc878651b770880507669577ac41c2ff",
+  "lisans": null,
+  "dosyalar": [
+   {
+    "rol": "tokens",
+    "yol": "turbo-tokens.txt",
+    "ad": "turbo-tokens.txt",
+    "boyut": 816730,
+    "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+   },
+   {
+    "rol": "encoder",
+    "yol": "turbo-encoder.int8.onnx",
+    "ad": "turbo-encoder.int8.onnx",
+    "boyut": 674716297,
+    "sha256": "b02dcdf54f348741e93fe732b67d933c8dcb6735655f710640143081db38878b"
+   },
+   {
+    "rol": "decoder",
+    "yol": "turbo-decoder.int8.onnx",
+    "ad": "turbo-decoder.int8.onnx",
+    "boyut": 361080764,
+    "sha256": "20accd02388482eb3a46bd615631adfdc85e1eb2c7db9ea3f02a40ffe6b81547"
+   }
+  ],
+  "olcum": {
+   "uz": {
+    "wer": 107.2,
+    "hiz": 2.0
+   },
+   "tr": {
+    "wer": 7.6,
+    "hiz": 2.4
+   },
+   "ar": {
+    "wer": 13.5,
+    "hiz": 2.1
+   },
+   "ru": {
+    "wer": 4.7,
+    "hiz": 2.4
+   }
+  },
+  "bellek": 2478
+ }
+]
