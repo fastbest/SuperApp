@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'uz.fastbest.superapp'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'uz.fastbest.superapp'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+        ndk { abiFilters 'arm64-v8a' }
+        // Parca kutusunun internet adresi: derleme sirasinda deponun kendi adi yazilir.
+        buildConfigField 'String', 'DEPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        sabit {
+            storeFile file('imza.jks')
+            storePassword 'super2026'
+            keyAlias 'super'
+            keyPassword 'super2026'
+        }
+    }
+    buildTypes { debug { signingConfig signingConfigs.sabit } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies {
+    implementation 'com.google.mlkit:translate:17.0.3'
+}

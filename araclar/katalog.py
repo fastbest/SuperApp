@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Parca dosyalarinin basindaki tanimlardan katalog.json uretir. --denetle: yalnizca guncel mi bakar."""
+import hashlib, json, re, sys
+from pathlib import Path
+
+K = Path(__file__).resolve().parent.parent / "app/src/main/assets/web/parcalar"
+IZIN = {"dosya", "mikrofon", "dinle", "cevir", "seslendir", "kaydet", "paylas"}
+liste = []
+for f in sorted(K.glob("*.js")):
+    ham = f.read_bytes()
+    e = re.match(r"/\*PARCA\n(.*?)\n\*/", ham.decode(), re.S)
+    if not e: sys.exit(f"{f.name}: PARCA tanimi yok")
+    m = json.loads(e[1])
+    if m["id"] != f.stem: sys.exit(f"{f.name}: id dosya adiyla ayni olmali")
+    if m["girer"] not in ("", "ses", "metin") or m["cikar"] not in ("ses", "metin"): sys.exit(f"{f.name}: tur hatali")
+    if set(m["izinler"]) - IZIN: sys.exit(f"{f.name}: bilinmeyen izin")
+    for a in m.get("ayarlar", []):
+        if a["varsayilan"] not in [s["deger"] for s in a["secenekler"]]: sys.exit(f"{f.name}: {a['id']} varsayilani yok")
+    m["sha256"] = hashlib.sha256(ham).hexdigest()
+    liste.append(m)
+yeni = json.dumps({"surum": 1, "parcalar": liste}, ensure_ascii=False, indent=1) + "\n"
+hedef = K / "katalog.json"
+if "--denetle" in sys.argv:
+    if not hedef.exists() or hedef.read_text() != yeni: sys.exit("katalog.json eski: python3 araclar/katalog.py calistir")
+    print(len(liste), "parca, katalog guncel")
+else:
+    hedef.write_text(yeni)
+    print(len(liste), "parca yazildi")

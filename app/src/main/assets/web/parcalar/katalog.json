@@ -1,0 +1,505 @@
+{
+ "surum": 1,
+ "parcalar": [
+  {
+   "id": "ceviri",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Çeviri",
+   "aciklama": "Metni başka dile çevirir. İnternetsiz çalışır, diller bir kez iner. Özbekçe henüz yok.",
+   "simge": "dil",
+   "girer": "metin",
+   "cikar": "metin",
+   "izinler": [
+    "cevir"
+   ],
+   "ayarlar": [
+    {
+     "id": "kaynak",
+     "ad": "Hangi dilden",
+     "secenekler": [
+      {
+       "deger": "auto",
+       "ad": "Metnin dili"
+      },
+      {
+       "deger": "tr",
+       "ad": "Türkçe"
+      },
+      {
+       "deger": "ru",
+       "ad": "Rusça"
+      },
+      {
+       "deger": "en",
+       "ad": "İngilizce"
+      },
+      {
+       "deger": "ar",
+       "ad": "Arapça"
+      },
+      {
+       "deger": "fa",
+       "ad": "Farsça"
+      },
+      {
+       "deger": "uk",
+       "ad": "Ukraynaca"
+      },
+      {
+       "deger": "de",
+       "ad": "Almanca"
+      },
+      {
+       "deger": "fr",
+       "ad": "Fransızca"
+      },
+      {
+       "deger": "es",
+       "ad": "İspanyolca"
+      },
+      {
+       "deger": "it",
+       "ad": "İtalyanca"
+      },
+      {
+       "deger": "zh",
+       "ad": "Çince"
+      },
+      {
+       "deger": "ko",
+       "ad": "Korece"
+      },
+      {
+       "deger": "ja",
+       "ad": "Japonca"
+      },
+      {
+       "deger": "hi",
+       "ad": "Hintçe"
+      },
+      {
+       "deger": "ur",
+       "ad": "Urduca"
+      },
+      {
+       "deger": "id",
+       "ad": "Endonezce"
+      }
+     ],
+     "varsayilan": "auto"
+    },
+    {
+     "id": "hedef",
+     "ad": "Hangi dile",
+     "secenekler": [
+      {
+       "deger": "tr",
+       "ad": "Türkçe"
+      },
+      {
+       "deger": "ru",
+       "ad": "Rusça"
+      },
+      {
+       "deger": "en",
+       "ad": "İngilizce"
+      },
+      {
+       "deger": "ar",
+       "ad": "Arapça"
+      },
+      {
+       "deger": "fa",
+       "ad": "Farsça"
+      },
+      {
+       "deger": "uk",
+       "ad": "Ukraynaca"
+      },
+      {
+       "deger": "de",
+       "ad": "Almanca"
+      },
+      {
+       "deger": "fr",
+       "ad": "Fransızca"
+      },
+      {
+       "deger": "es",
+       "ad": "İspanyolca"
+      },
+      {
+       "deger": "it",
+       "ad": "İtalyanca"
+      },
+      {
+       "deger": "zh",
+       "ad": "Çince"
+      },
+      {
+       "deger": "ko",
+       "ad": "Korece"
+      },
+      {
+       "deger": "ja",
+       "ad": "Japonca"
+      },
+      {
+       "deger": "hi",
+       "ad": "Hintçe"
+      },
+      {
+       "deger": "ur",
+       "ad": "Urduca"
+      },
+      {
+       "deger": "id",
+       "ad": "Endonezce"
+      }
+     ],
+     "varsayilan": "tr"
+    }
+   ],
+   "kaynak": "Google ML Kit",
+   "sha256": "a702fc096a6fa5e83b9ec378840647212067bba0529700b5181a39bf5a053595"
+  },
+  {
+   "id": "metin-kaydet",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Metni kaydet",
+   "aciklama": "İndirilenler/SuperApp klasörüne dosya olarak kaydeder.",
+   "simge": "indir",
+   "girer": "metin",
+   "cikar": "metin",
+   "izinler": [
+    "kaydet"
+   ],
+   "ayarlar": [
+    {
+     "id": "bicim",
+     "ad": "Dosya biçimi",
+     "secenekler": [
+      {
+       "deger": "txt",
+       "ad": "Düz metin (.txt)"
+      },
+      {
+       "deger": "saniye",
+       "ad": "Saniyeli metin (.txt)"
+      },
+      {
+       "deger": "srt",
+       "ad": "Altyazı (.srt)"
+      }
+     ],
+     "varsayilan": "txt"
+    }
+   ],
+   "sha256": "496ba419459a29c74e1c2334aca41178832630d974bdf8c4a344e276c1801332"
+  },
+  {
+   "id": "metin-paylas",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Metni paylaş",
+   "aciklama": "Metni Telegram gibi başka bir uygulamaya gönderir.",
+   "simge": "paylas",
+   "girer": "metin",
+   "cikar": "metin",
+   "izinler": [
+    "paylas"
+   ],
+   "sha256": "aaf053a1f9845d9e3dc6fdbd43837c893cfa76a543b7a27307a883ef25483797"
+  },
+  {
+   "id": "metin-yaz",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Metin yaz",
+   "aciklama": "Elle yazar veya yapıştırırsın.",
+   "simge": "kalem",
+   "girer": "",
+   "cikar": "metin",
+   "izinler": [],
+   "sha256": "166c26622d35069c77c0888b79e107b69ccb46eb2e16778a87f095ab08258af7"
+  },
+  {
+   "id": "mikrofon",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Mikrofon",
+   "aciklama": "Sesini kaydeder.",
+   "simge": "mikrofon",
+   "girer": "",
+   "cikar": "ses",
+   "izinler": [
+    "mikrofon"
+   ],
+   "sha256": "83305255f932cda7229b86e27c35882df234171c9ca6518ed5897c9bf4800b4e"
+  },
+  {
+   "id": "ses-dosyasi",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Ses dosyası",
+   "aciklama": "Telefondan ses veya video seçer.",
+   "simge": "dosya",
+   "girer": "",
+   "cikar": "ses",
+   "izinler": [
+    "dosya"
+   ],
+   "sha256": "82e366a7a4ed624ea8f6fc41dbcd702362837e51e61a1215651d38c5ac781d0a"
+  },
+  {
+   "id": "ses-kaydet",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Sesi kaydet",
+   "aciklama": "Sesi İndirilenler/SuperApp klasörüne kaydeder.",
+   "simge": "indir",
+   "girer": "ses",
+   "cikar": "ses",
+   "izinler": [
+    "kaydet"
+   ],
+   "sha256": "e473a13d140797b70bbd5a97e738ec655a724061145a1659c1160f90083a8e1b"
+  },
+  {
+   "id": "seslendir",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Metni seslendir",
+   "aciklama": "Telefonun kendi sesiyle okur ve ses dosyası yapar.",
+   "simge": "hoparlor",
+   "girer": "metin",
+   "cikar": "ses",
+   "izinler": [
+    "seslendir"
+   ],
+   "ayarlar": [
+    {
+     "id": "dil",
+     "ad": "Okuma dili",
+     "secenekler": [
+      {
+       "deger": "auto",
+       "ad": "Metnin dili"
+      },
+      {
+       "deger": "tr",
+       "ad": "Türkçe"
+      },
+      {
+       "deger": "uz",
+       "ad": "Özbekçe"
+      },
+      {
+       "deger": "ru",
+       "ad": "Rusça"
+      },
+      {
+       "deger": "en",
+       "ad": "İngilizce"
+      },
+      {
+       "deger": "ar",
+       "ad": "Arapça"
+      },
+      {
+       "deger": "de",
+       "ad": "Almanca"
+      },
+      {
+       "deger": "fr",
+       "ad": "Fransızca"
+      }
+     ],
+     "varsayilan": "auto"
+    },
+    {
+     "id": "hiz",
+     "ad": "Hız",
+     "secenekler": [
+      {
+       "deger": "0.75",
+       "ad": "Yavaş"
+      },
+      {
+       "deger": "1",
+       "ad": "Normal"
+      },
+      {
+       "deger": "1.25",
+       "ad": "Hızlı"
+      }
+     ],
+     "varsayilan": "1"
+    }
+   ],
+   "sha256": "b9a54026e12a6eb62a6c6e1387dfd5867a7871416716ad584582ed5cc8ffe93e"
+  },
+  {
+   "id": "sesten-metne",
+   "surum": 1,
+   "cekirdek": 1,
+   "ad": "Sesten metne",
+   "aciklama": "Konuşmayı saniyeleriyle yazıya döker. İnternetsiz çalışır, her dil paketi bir kez iner.",
+   "simge": "yazi",
+   "girer": "ses",
+   "cikar": "metin",
+   "izinler": [
+    "dinle"
+   ],
+   "ayarlar": [
+    {
+     "id": "dil",
+     "ad": "Konuşma dili",
+     "secenekler": [
+      {
+       "deger": "uz-Latn",
+       "ad": "Özbekçe (Latin)"
+      },
+      {
+       "deger": "uz-Cyrl",
+       "ad": "Özbekçe (Kiril)"
+      },
+      {
+       "deger": "uz-Latin-Russian",
+       "ad": "Özbekçe ve Rusça karışık"
+      },
+      {
+       "deger": "tr",
+       "ad": "Türkçe"
+      },
+      {
+       "deger": "ar",
+       "ad": "Arapça"
+      },
+      {
+       "deger": "ru",
+       "ad": "Rusça"
+      },
+      {
+       "deger": "en",
+       "ad": "İngilizce"
+      },
+      {
+       "deger": "az",
+       "ad": "Azerice"
+      },
+      {
+       "deger": "kk",
+       "ad": "Kazakça"
+      },
+      {
+       "deger": "ky",
+       "ad": "Kırgızca"
+      },
+      {
+       "deger": "tg",
+       "ad": "Tacikçe"
+      },
+      {
+       "deger": "tk",
+       "ad": "Türkmence"
+      },
+      {
+       "deger": "fa",
+       "ad": "Farsça"
+      },
+      {
+       "deger": "uk",
+       "ad": "Ukraynaca"
+      }
+     ],
+     "varsayilan": "uz-Latn"
+    }
+   ],
+   "paketler": [
+    {
+     "id": "uz",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/uz.tzf.gz",
+     "sha256": "525696fb30a35ca5adb5615faec55553f451b9c2aa5401b33fa15bec2ae833b6",
+     "boyut": 34192850,
+     "diller": [
+      "uz-Latn",
+      "uz-Cyrl",
+      "uz-Latin-Russian"
+     ]
+    },
+    {
+     "id": "tr-az",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tr-az.tzf.gz",
+     "sha256": "84120b4649fa4d0d44888ef149d03cac9e4cdfd895d3dd17739f07cc63c85f67",
+     "boyut": 31313514,
+     "diller": [
+      "tr",
+      "az"
+     ]
+    },
+    {
+     "id": "ar",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ar.tzf.gz",
+     "sha256": "5fe1ead077de58c3ad899b9ca8f25bf64797872ca8f8a380d41a8ed927e8cbb4",
+     "boyut": 31288207,
+     "diller": [
+      "ar"
+     ]
+    },
+    {
+     "id": "en-ru-uk",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-ru-uk.tzf.gz",
+     "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+     "boyut": 33400935,
+     "diller": [
+      "ru",
+      "en",
+      "uk"
+     ]
+    },
+    {
+     "id": "kk-ky",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/kk-ky.tzf.gz",
+     "sha256": "8cebf29c2f128fbbeed46a93681f47303dc80d0418a723671ba56fe2c2da1f06",
+     "boyut": 37766871,
+     "diller": [
+      "kk",
+      "ky"
+     ]
+    },
+    {
+     "id": "tg",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tg.tzf.gz",
+     "sha256": "33eaf337b15c98673606e8865be06aa5847c329aed16fd623ac80cdf46592785",
+     "boyut": 36742404,
+     "diller": [
+      "tg"
+     ]
+    },
+    {
+     "id": "tk",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tk.tzf.gz",
+     "sha256": "17c8a03f92f6a80f3d20536fea81b685b8fe801f7b2226c767cf0f27fb27c967",
+     "boyut": 36778359,
+     "diller": [
+      "tk"
+     ]
+    },
+    {
+     "id": "fa",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/fa.tzf.gz",
+     "sha256": "aaec798b1752cac92070a21f76ade1eb5773d118990345006f92891978a81514",
+     "boyut": 35815700,
+     "diller": [
+      "fa"
+     ]
+    }
+   ],
+   "kaynak": "TinyASR (Telegram), Apache 2.0",
+   "sha256": "2ac88dfafb605060a663b1545f6473e76e34c77c24447379f256208c58429f28"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+name: APK Derle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: derle
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parca kutusu denetimi
+        run: python3 araclar/katalog.py --denetle
+      - name: Ses motorunu derle
+        run: bash yerel/derle.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: APK derle
+        run: gradle assembleDebug --no-daemon
+      - name: APK denetimi
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk SuperApp.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs SuperApp.apk | head -5
+          unzip -l SuperApp.apk | grep -E "libsuper.so|katalog.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SuperApp.apk
+          path: SuperApp.apk
+      - name: Surum yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete son --yes --cleanup-tag || true
+          sleep 3
+          gh release create son SuperApp.apk --title "Super App" --notes "En son derlenen APK" --latest
