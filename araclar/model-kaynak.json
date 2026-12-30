@@ -2,19 +2,20 @@
  {
   "id": "gigaam-uz",
   "ad": "GigaAM Özbekçe",
-  "aciklama": "",
+  "aciklama": "Yalnızca Özbekçe için eğitilmiş. Hızlı, noktalama koyar, cümle başını küçük harfle yazar.",
   "depo": [
    "Alex13/sherpa-onnx-gigaam-uzbek-600m"
   ],
   "tur": "nemo_ctc",
   "diller": [
    "uz"
-  ]
+  ],
+  "yapan": "Sber"
  },
  {
   "id": "gigaam-coklu",
   "ad": "GigaAM Çok Dilli v2",
-  "aciklama": "",
+  "aciklama": "Özbekçe ve Rusçada testimizin en iyisi. Dili kendi tanır, noktalama ve büyük harf koyar.",
   "depo": [
    "Gramjr/GigaAM-Multilingual-v2-sherpa-onnx"
   ],
@@ -25,12 +26,13 @@
    "uz",
    "ky",
    "en"
-  ]
+  ],
+  "yapan": "Sber"
  },
  {
   "id": "gigaam-ru",
   "ad": "GigaAM v3 Rusça",
-  "aciklama": "",
+  "aciklama": "Yalnızca Rusça. Küçük, hızlı ve çok doğru.",
   "depo": [
    "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16",
    "csukuangfj2/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16"
@@ -38,12 +40,13 @@
   "tur": "nemo_transducer",
   "diller": [
    "ru"
-  ]
+  ],
+  "yapan": "Sber"
  },
  {
   "id": "qwen3",
   "ad": "Qwen3 ASR 0.6B",
-  "aciklama": "",
+  "aciklama": "Alibaba'nın çok dilli modeli. Çok bellek ister, Türkçesi zayıf çıktı.",
   "depo": [
    "csukuangfj/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
    "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25"
@@ -55,12 +58,13 @@
    "ru",
    "en",
    "fa"
-  ]
+  ],
+  "yapan": "Alibaba"
  },
  {
   "id": "omni-300m",
   "ad": "Omnilingual 300M",
-  "aciklama": "",
+  "aciklama": "Meta'nın 1600'den fazla dil bilen küçük modeli. Noktalama koymaz. Az bilinen diller için.",
   "depo": [
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
    "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
@@ -81,12 +85,13 @@
    "fa",
    "uk",
    "ky"
-  ]
+  ],
+  "yapan": "Meta"
  },
  {
   "id": "omni-1b",
   "ad": "Omnilingual 1B",
-  "aciklama": "",
+  "aciklama": "Meta'nın 1600'den fazla dil bilen büyük modeli. Noktalama koymaz, yavaştır.",
   "depo": [
    "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
    "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
@@ -107,12 +112,13 @@
    "fa",
    "uk",
    "ky"
-  ]
+  ],
+  "yapan": "Meta"
  },
  {
   "id": "cohere",
   "ad": "Cohere Transcribe",
-  "aciklama": "",
+  "aciklama": "Cohere'in büyük modeli. 14 dil bilir, çok bellek ister. Güçlü telefonlar için.",
   "depo": [
    "csukuangfj/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01",
    "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01"
@@ -121,12 +127,13 @@
   "diller": [
    "ar",
    "en"
-  ]
+  ],
+  "yapan": "Cohere"
  },
  {
   "id": "parakeet",
   "ad": "Parakeet TDT v3",
-  "aciklama": "",
+  "aciklama": "NVIDIA'nın 25 Avrupa dilini bilen modeli. Hızlıdır, dili kendi tanır.",
   "depo": [
    "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
    "csukuangfj2/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"
@@ -136,12 +143,13 @@
    "ru",
    "uk",
    "en"
-  ]
+  ],
+  "yapan": "NVIDIA"
  },
  {
   "id": "moonshine-ar",
   "ad": "Moonshine Arapça",
-  "aciklama": "",
+  "aciklama": "Küçük Arapça modeli. Eski telefonlarda da çalışır.",
   "depo": [
    "csukuangfj/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27",
    "csukuangfj2/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27"
@@ -149,12 +157,13 @@
   "tur": "moonshine",
   "diller": [
    "ar"
-  ]
+  ],
+  "yapan": "Moonshine AI"
  },
  {
   "id": "moonshine-en",
   "ad": "Moonshine İngilizce",
-  "aciklama": "",
+  "aciklama": "Küçük İngilizce modeli. Eski telefonlarda da çalışır.",
   "depo": [
    "csukuangfj/sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
    "csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27"
@@ -162,12 +171,13 @@
   "tur": "moonshine",
   "diller": [
    "en"
-  ]
+  ],
+  "yapan": "Moonshine AI"
  },
  {
   "id": "sensevoice",
   "ad": "SenseVoice",
-  "aciklama": "",
+  "aciklama": "İngilizce, Çince, Japonca ve Korece bilir. Hızlıdır.",
   "depo": [
    "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
    "csukuangfj2/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09"
@@ -178,19 +188,19 @@
    "zh",
    "ja",
    "ko"
-  ]
+  ],
+  "yapan": "FunASR"
  },
  {
   "id": "whisper-tiny",
   "ad": "Whisper Tiny",
-  "aciklama": "",
+  "aciklama": "OpenAI'nin en küçük Whisper'ı. Çok hata yapar, yalnızca denemek için.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-tiny",
    "csukuangfj2/sherpa-onnx-whisper-tiny"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -201,19 +211,19 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  },
  {
   "id": "whisper-base",
   "ad": "Whisper Base",
-  "aciklama": "",
+  "aciklama": "Tiny'den iyi, yine de zayıf.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-base",
    "csukuangfj2/sherpa-onnx-whisper-base"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -224,19 +234,19 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  },
  {
   "id": "whisper-small",
   "ad": "Whisper Small",
-  "aciklama": "",
+  "aciklama": "Orta kalite. Orta sınıf telefonlar için.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-small",
    "csukuangfj2/sherpa-onnx-whisper-small"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -247,19 +257,19 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  },
  {
   "id": "whisper-medium",
   "ad": "Whisper Medium",
-  "aciklama": "",
+  "aciklama": "İyi kalite, yavaş. Güçlü telefon ister.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-medium",
    "csukuangfj2/sherpa-onnx-whisper-medium"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -270,19 +280,19 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  },
  {
   "id": "whisper-turbo",
   "ad": "Whisper Large v3 Turbo",
-  "aciklama": "",
+  "aciklama": "Whisper'ın iyi ve görece hızlı büyük sürümü. Çok bellek ister.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-turbo",
    "csukuangfj2/sherpa-onnx-whisper-turbo"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -293,19 +303,19 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  },
  {
   "id": "whisper-large-v3",
   "ad": "Whisper Large v3",
-  "aciklama": "",
+  "aciklama": "En büyük Whisper. Çok yavaş, çok fazla bellek ister. Çoğu telefonda açılmayabilir.",
   "depo": [
    "csukuangfj/sherpa-onnx-whisper-large-v3",
    "csukuangfj2/sherpa-onnx-whisper-large-v3"
   ],
   "tur": "whisper",
   "diller": [
-   "uz",
    "tr",
    "ar",
    "ru",
@@ -316,6 +326,7 @@
    "tk",
    "fa",
    "uk"
-  ]
+  ],
+  "yapan": "OpenAI"
  }
 ]

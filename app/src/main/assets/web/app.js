@@ -1,13 +1,13 @@
 "use strict";
 /* Super App cekirdegi: parcalari takar, calistirir, sonuclari gosterir. */
-const CEKIRDEK = 1;
+const CEKIRDEK = 2;
 const $ = s => document.querySelector(s), ekran = $("#ekran"), ortu = $("#ortu");
 const YOL = {
   dosya: "M14 3H6v18h12V7zM14 3v4h4M10 12v5M14 10v7", mikrofon: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
   kalem: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3", yazi: "M4 6h16M4 11h16M4 16h10", dil: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
   hoparlor: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", indir: "M12 4v11M7 11l5 5 5-5M5 20h14", paylas: "M12 15V4M8 7l4-4 4 4M5 12v8h14v-8",
   geri: "M15 5l-7 7 7 7", arti: "M12 5v14M5 12h14", oynat: "M8 5l11 7-11 7z", dur: "M8 5v14M16 5v14", ayar: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4", cop: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13",
-  tamam: "M5 12l5 5 9-10", carpi: "M6 6l12 12M18 6L6 18", parca: "M4 9h16v11H4zM7 9V6h3v3M14 9V6h3v3", saat: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2", kopya: "M9 9h11v11H9zM15 9V4H4v11h5", yenile: "M20 11a8 8 0 1 0-2 6M20 5v6h-6"
+  tamam: "M5 12l5 5 9-10", carpi: "M6 6l12 12M18 6L6 18", parca: "M4 9h16v11H4zM7 9V6h3v3M14 9V6h3v3", saat: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2", kopya: "M9 9h11v11H9zM15 9V4H4v11h5", beyin: "M12 5a3 3 0 0 0-5.5 1.5A3 3 0 0 0 5 12a3 3 0 0 0 2 5 3 3 0 0 0 5 1zM12 5a3 3 0 0 1 5.5 1.5A3 3 0 0 1 19 12a3 3 0 0 1-2 5 3 3 0 0 1-5 1zM12 5v13", yenile: "M20 11a8 8 0 1 0-2 6M20 5v6h-6"
 };
 const simge = a => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${YOL[a] || YOL.parca}"/></svg>`;
 const kac = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -20,7 +20,8 @@ let no = 0;
 const bekleyen = new Map();
 function yerel(islem, veri = {}, ilerle) {
   return new Promise((ok, red) => {
-    const id = "i" + ++no;
+    const id = (islem === "modelIndir" ? "m" : "i") + ++no;
+    if (islem === "modelIndir") inen.istek = id;
     bekleyen.set(id, { ok, red, ilerle });
     Yerel.cagir(id, islem, JSON.stringify(veri));
   });
@@ -37,6 +38,7 @@ const guvenli = f => async (...a) => { try { await f(...a); } catch (e) { not(e.
 /* ---- durum ---- */
 let D = { araclar: [], kurulu: {}, gecmis: [], tema: "sistem" };
 let katalog = [], uzakVar = false;
+let M = { tinyasr: {}, modeller: [] }, indirilen = [], cihaz = { bellek: 0, bos: 0 }, inen = null;
 const kaydet = () => yaz("durum", D);
 const parcaBul = id => D.kurulu[id];
 const HAZIR = [
@@ -59,11 +61,12 @@ async function kutuyuYenile() {
   const k = JSON.parse(await yerel("uzak", { ad: "katalog.json" }));
   katalog = k.parcalar;
   uzakVar = true;
+  M = JSON.parse(await yerel("uzak", { ad: "modeller.json" }));
 }
 
 /* ---- calistirma ---- */
 // Parca adi -> izin. "sor" izin istemez, cunku kullaniciya acikca sorulur.
-const IZIN = { dosyaSec: "dosya", mikrofon: "mikrofon", sesMetin: "dinle", cevir: "cevir", seslendir: "seslendir", metinKaydet: "kaydet", sesKaydet: "kaydet", paylas: "paylas", sor: null };
+const IZIN = { dosyaSec: "dosya", mikrofon: "mikrofon", sesMetin: "dinle", modelMetin: "dinle", cevir: "cevir", seslendir: "seslendir", metinKaydet: "kaydet", sesKaydet: "kaydet", paylas: "paylas", sor: null };
 const ISCI = `
 let n=0;const b=new Map();let f;
 function bicimle(g,t){const p=(x,k=2)=>String(Math.floor(x)).padStart(k,"0");
@@ -132,7 +135,7 @@ async function calistir(arac) {
     kosan.hata = e.message;
     ortuKapat();
     if (sayfa.ad === "kosu") kosuCiz(); else { not(arac.ad + ": " + e.message); kosan = null; }
-  } finally { yerel("servis", { acik: false }).catch(() => {}); }
+  } finally { if (!inen) yerel("servis", { acik: false }).catch(() => {}); }
 }
 function durdur() { Yerel.durdur(); kosan?.birak?.(); }
 
@@ -159,9 +162,9 @@ function onayla(baslik, dugme) {
     t.onclick = e => { const b = e.target.closest("[data-v]"); if (b) { ok(!!b.dataset.v); ortuKapat(); } };
   });
 }
-function metinSor({ baslik, tek, deger = "" }) {
+function metinSor({ baslik, tek, uzun, deger = "" }) {
   return new Promise(ok => {
-    const t = tabaka(`<h2 id="sb">${kac(baslik)}</h2>${tek ? '<input aria-labelledby="sb" maxlength="60">' : '<textarea aria-labelledby="sb"></textarea>'}<div class="iki" style="margin-top:12px"><button class="dug" data-v="">Vazgeç</button><button class="dug ana" data-v="1">Tamam</button></div>`, () => ok(null));
+    const t = tabaka(`<h2 id="sb">${kac(baslik)}</h2>${tek ? '<input aria-labelledby="sb" maxlength="${uzun ? 300 : 60}">' : '<textarea aria-labelledby="sb"></textarea>'}<div class="iki" style="margin-top:12px"><button class="dug" data-v="">Vazgeç</button><button class="dug ana" data-v="1">Tamam</button></div>`, () => ok(null));
     const g = t.querySelector("input,textarea");
     g.value = deger;
     g.focus();
@@ -189,14 +192,14 @@ async function mikrofon() {
 
 /* ---- ekranlar ---- */
 let sayfa = { ad: "araclar" }, taslak = null;
-const ALT = [["araclar", "Araçlar", "parca"], ["kutu", "Parça kutusu", "indir"], ["gecmis", "Geçmiş", "saat"]];
+const ALT = [["araclar", "Araçlar", "parca"], ["kutu", "Parçalar", "indir"], ["modeller", "Modeller", "beyin"], ["gecmis", "Geçmiş", "saat"]];
 function git(ad, veri) {
   if (sayfa.ad === "sonuc" && ad !== "sonuc") calDurdur();
   sayfa = { ad, veri };
   $("#alt").innerHTML = ALT.map(([a, y, s]) => `<button data-git="${a}" ${a === ad ? 'aria-current="page"' : ""}>${simge(s)}<span>${y}</span></button>`).join("");
   $("#alt").hidden = !ALT.some(a => a[0] === ad);
   ekran.scrollTop = 0;
-  ({ araclar, kutu, gecmis, kur: kurucu, kosu: kosuCiz, sonuc, ayarlar })[ad](veri);
+  ({ araclar, kutu, gecmis, modeller: modelEkrani, kur: kurucu, kosu: kosuCiz, sonuc, ayarlar })[ad](veri);
 }
 $("#alt").onclick = e => { const b = e.target.closest("[data-git]"); if (b) git(b.dataset.git); };
 const ust = (b, geri, sag = "") => `<header>${geri ? `<button class="yuv" data-e="geri" aria-label="Geri">${simge("geri")}</button>` : ""}<h1>${kac(b)}</h1>${sag}</header>`;
@@ -210,7 +213,12 @@ function araclar() {
     `<div class="aralik"><button class="dug ana" data-e="yeni">${simge("arti")}Yeni araç</button></div>`;
 }
 const sonTur = p => p.length ? parcaBul(p.at(-1).id)?.cikar : "";
-const ayarYazi = t => (parcaBul(t.id)?.ayarlar || []).map(a => a.secenekler.find(s => s.deger === t.ayar[a.id])?.ad).filter(Boolean).join(", ");
+const kok2 = d => d.split("-")[0];
+function secenekler(a, t) {
+  if (a.dinamik !== "modeller") return a.secenekler;
+  return [...a.secenekler, ...indirilen.filter(m => m.diller.includes("*") || m.diller.includes(kok2(t.ayar.dil))).map(m => ({ deger: m.id, ad: m.ad }))];
+}
+const ayarYazi = t => (parcaBul(t.id)?.ayarlar || []).map(a => secenekler(a, t).find(s => s.deger === t.ayar[a.id])?.ad).filter(Boolean).join(", ");
 function kurucu() {
   const p = taslak.parcalar, tur = sonTur(p);
   const uygun = Object.values(D.kurulu).sort((a, b) => (a.girer === tur ? 0 : 1) - (b.girer === tur ? 0 : 1));
@@ -239,6 +247,79 @@ function kutu() {
 }
 function gecmis() {
   ekran.innerHTML = ust("Geçmiş") + (D.gecmis.map(k => `<div class="satir"><span style="color:var(--${k.tur})">${simge(k.tur === "ses" ? "hoparlor" : "yazi")}</span><button class="g" data-e="sonuc" data-id="${k.id}"><b>${kac(k.baslik)}</b><br><span class="soluk">${kac(k.arac)}, ${new Date(k.zaman).toLocaleString("tr", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</span></button>${yuv("gecmisSil", "cop", "Sil", `data-id="${k.id}"`)}</div>`).join("") || `<div class="bos">Çalıştırdığın araçların sonuçları burada durur.</div>`);
+}
+/* ---- modeller ---- */
+const DILAD = { uz: "Özbekçe", tr: "Türkçe", ar: "Arapça", ru: "Rusça", en: "İngilizce", kk: "Kazakça", ky: "Kırgızca", tg: "Tacikçe", tk: "Türkmence", az: "Azerice", fa: "Farsça", uk: "Ukraynaca", zh: "Çince", ja: "Japonca", ko: "Korece" };
+let modelDil = "uz";
+const boyut = m => m.dosyalar.reduce((t, d) => t + d.boyut, 0);
+const yer = b => b >= 1e9 ? (b / 1e9).toLocaleString("tr", { maximumFractionDigits: 1 }) + " GB" : Math.round(b / 1e6) + " MB";
+const hizYazi = h => h >= 20 ? "çok hızlı" : h >= 7 ? "hızlı" : h >= 3 ? "orta hızda" : "yavaş";
+const olcumYazi = o => o ? `Testte 100 kelimede ${Math.round(o.wer) || 1} hata, ${hizYazi(o.hiz)}` : "";
+const agir = m => m.bellek && cihaz.bellek && m.bellek > cihaz.bellek * .4;
+async function modelYenile() { [indirilen, cihaz] = await Promise.all([yerel("modelListe"), yerel("cihaz")]); }
+function modelEkrani(v) {
+  if (v?.dil && DILAD[v.dil]) { modelDil = v.dil; delete v.dil; }
+  const kendi = indirilen.filter(m => m.kendi), d = modelDil;
+  const olan = M.modeller.filter(m => m.diller.includes(d));
+  const sira = m => m.olcum[d]?.wer ?? 999;
+  olan.sort((a, b) => sira(a) - sira(b));
+  // Oneri: bu telefona agir gelmeyen, olculmus en az hatali model.
+  const adaylar = [["tinyasr", M.tinyasr[d]?.wer ?? 999], ...olan.filter(m => !agir(m)).map(m => [m.id, sira(m)])].sort((a, b) => a[1] - b[1]);
+  const oneri = adaylar[0][1] < 999 ? adaylar[0][0] : "";
+  const kart = (id, ad, alt, acik, b, dugme, uyari = "") => `<div class="model"><b>${kac(ad)}</b>${id === oneri ? `<span class="oneri">${DILAD[d]} için önerilen</span>` : ""}<div class="soluk">${kac(acik)}</div><div class="soluk">${[b, alt].filter(Boolean).map(kac).join(" · ")}</div>${uyari ? `<div class="uyari">${uyari}</div>` : ""}${dugme}</div>`;
+  const dugme = m => inen?.id === m.id ? `<div class="cizgi ${inen.yuzde < 0 ? "belirsiz" : ""}"><i style="width:${Math.max(0, inen.yuzde)}%"></i></div><div class="satirici"><span class="soluk" id="inenYazi">${kac(inen.mesaj)}${inen.yuzde >= 0 ? " %" + inen.yuzde : ""}</span><button class="dug kucuk" data-e="modelDur">Durdur</button></div>`
+    : indirilen.some(x => x.id === m.id) ? `<div class="satirici"><span class="hazir">${simge("tamam")}Telefonda</span><button class="dug kucuk" data-e="modelSil" data-id="${m.id}">Sil</button></div>`
+      : `<button class="dug" data-e="modelIndir" data-id="${m.id}">${simge("indir")}İndir, ${yer(boyut(m))}</button>`;
+  const y = ekran.scrollTop;
+  ekran.innerHTML = ust("Modeller", v?.taslaga, yuv("modelTazele", "yenile", "Yeni modellere bak")) +
+    `<button class="dug" data-e="modelDil"><span style="flex:1;text-align:left">Konuşma dili: ${DILAD[d]}</span>${simge("dil")}</button>` +
+    kart("tinyasr", "TinyASR", olcumYazi(M.tinyasr[d]), "Telegram'ın küçük modeli. Eski telefonlarda da çalışır. İlk kullanımda kendiliğinden iner.", "yaklaşık 35 MB", "") +
+    olan.map(m => kart(m.id, m.ad, olcumYazi(m.olcum[d]), m.aciklama, "", dugme(m), agir(m) ? `Bu telefon için ağır: yaklaşık ${yer(m.bellek * 1e6)} bellek ister, telefonunda toplam ${yer(cihaz.bellek * 1e6)} var. Uygulama kapanabilir.` : "")).join("") +
+    (kendi.length || inen?.model?.kendi ? `<h2>Kendi eklediklerin</h2>` + [...kendi, ...(inen?.model?.kendi ? [inen.model] : [])].map(m => kart(m.id, m.ad, "", m.depo, yer(boyut(m)), dugme(m))).join("") : "") +
+    `<div class="aralik"><button class="dug" data-e="modelEkle">${simge("arti")}Kendi modelini ekle</button></div><p class="soluk">Hata sayıları 15 kısa okuma kaydıyla ölçüldü. Seminer gibi uzun ve gürültülü kayıtlarda hata artar. Hız, bilgisayarda ölçüldü ve modelleri birbiriyle karşılaştırmak içindir.</p>`;
+  ekran.scrollTop = y;
+}
+async function modelIndir(m) {
+  if (inen) return not("Önce süren indirme bitsin.");
+  inen = { id: m.id, model: m, yuzde: -1, mesaj: "Başlıyor" };
+  const ciz = () => { if (sayfa.ad === "modeller") modelEkrani(sayfa.veri); };
+  ciz();
+  if (!kosan) yerel("servis", { acik: true }).catch(() => {});
+  try {
+    await yerel("modelIndir", m, (y, ms) => {
+      inen.yuzde = y; inen.mesaj = ms;
+      const c = $(".model .cizgi"), z = $("#inenYazi");
+      if (sayfa.ad !== "modeller" || !c || !z) return;
+      c.classList.toggle("belirsiz", y < 0);
+      c.firstChild.style.width = Math.max(0, y) + "%";
+      z.textContent = ms + (y >= 0 ? " %" + y : "");
+    });
+    not(m.ad + " hazır. Sesten metne parçasının ayarından seç.");
+  } catch (e) { not(e.message); }
+  finally {
+    inen = null;
+    if (!kosan) yerel("servis", { acik: false }).catch(() => {});
+    await modelYenile().catch(() => {});
+    ciz();
+  }
+}
+// Hugging Face deposundaki dosyalardan modelin turunu ve parcalarini bulur (araclar/model_olc.py ile ayni kural).
+function modelTani(depo, surum, agac) {
+  const f = agac.filter(a => a.type === "file" && !a.path.includes("test_wavs")), ad = depo.toLowerCase();
+  const bul = k => f.filter(a => a.path.toLowerCase().match(k) && /\.(onnx|ort)$/.test(a.path)).sort((a, b) => (a.path.includes(".int8") ? 0 : 1) - (b.path.includes(".int8") ? 0 : 1) || a.path.length - b.path.length)[0];
+  const tok = f.find(a => a.path.endsWith("tokens.txt")), e = bul(/encoder/), d = bul(/decoder/), j = bul(/joiner/), m = bul(/model/);
+  const giga = /giga-?am|nemo|parakeet/.test(ad);
+  let tur, rol;
+  if (/qwen3/.test(ad)) {
+    tur = "qwen3"; rol = { conv: bul(/conv/), encoder: e, decoder: d };
+    for (const a of f) if (a.path.includes("tokenizer/")) rol["tk:" + a.path.split("/").pop()] = a;
+  } else if (j) { tur = giga ? "nemo_transducer" : "transducer"; rol = { tokens: tok, encoder: e, decoder: d, joiner: j }; }
+  else if (e && d) { tur = /whisper/.test(ad + e.path.toLowerCase()) ? "whisper" : /moonshine/.test(ad) ? "moonshine" : /cohere/.test(ad) ? "cohere" : ""; rol = { tokens: tok, encoder: e, decoder: d }; }
+  else if (m) { tur = /sense-?voice/.test(ad) ? "sense_voice" : /omnilingual/.test(ad) ? "omnilingual" : /paraformer/.test(ad) ? "paraformer" : giga ? "nemo_ctc" : ""; rol = { tokens: tok, model: m }; }
+  if (!tur || Object.values(rol).some(x => !x)) throw new Error("Bu depoda uygulamanın tanıdığı bir model yok. Adında sherpa-onnx geçen bir depo dene.");
+  const dosyalar = Object.entries(rol).map(([r, a]) => ({ rol: r, yol: a.path, ad: (r.startsWith("tk:") ? "tokenizer/" : "") + a.path.split("/").pop(), boyut: a.size, sha256: a.lfs?.oid || "" }));
+  for (const a of f) if (/\.(weights|data)$/.test(a.path) && Object.values(rol).some(x => a.path.includes(x.path.replace(/\.[^.]+$/, "")))) dosyalar.push({ rol: "ek" + dosyalar.length, yol: a.path, ad: a.path.split("/").pop(), boyut: a.size, sha256: a.lfs?.oid || "" });
+  return { id: "kendi-" + ad.replace(/[^a-z0-9]+/g, "-").slice(0, 70).replace(/-$/, ""), ad: depo.split("/")[1].slice(0, 60), kendi: true, tur, diller: ["*"], olcum: {}, depo, surum, dosyalar };
 }
 let acikSonuc = null, calZaman = null;
 async function sonuc(id) {
@@ -327,6 +408,27 @@ const E = {
   aracKaydet: async () => { if (await taslakKaydet()) { not("Araç kaydedildi."); git("araclar"); } },
   kaydetCalistir: async () => { const a = await taslakKaydet(); if (a) await calistir(structuredClone(a)); },
   aracSil: async () => { if (await onayla("Bu araç silinsin mi?", "Sil")) { D.araclar = D.araclar.filter(a => a.id !== taslak.id); await kaydet(); git("araclar"); } },
+  modelDil: async () => { const s = await secim("Konuşma dili", Object.entries(DILAD).map(([deger, ad]) => ({ deger, ad })), modelDil); if (s) { modelDil = s; ekran.scrollTop = 0; modelEkrani(sayfa.veri); } },
+  modelIndir: async b => {
+    const m = M.modeller.find(x => x.id === b.dataset.id);
+    if (agir(m) && !await onayla("Bu model telefonuna ağır gelebilir. Yine de insin mi?", "İndir")) return;
+    if (boyut(m) > 3e8 && !agir(m) && !await onayla(`${m.ad}, ${yer(boyut(m))} indirecek. Wi-Fi kullanman iyi olur.`, "İndir")) return;
+    return modelIndir(m);
+  },
+  modelDur: () => { if (inen?.istek) Yerel.biriniDurdur(inen.istek); },
+  modelSil: async b => { if (kosan && !kosan.hata) return not("Önce çalışan araç bitsin."); if (await onayla("Bu model telefondan silinsin mi?", "Sil")) { await yerel("modelSil", { id: b.dataset.id }); await modelYenile(); modelEkrani(sayfa.veri); } },
+  modelTazele: async () => { not("Model listesine bakılıyor"); await kutuyuYenile(); if (sayfa.ad === "modeller") modelEkrani(sayfa.veri); not("Model listesi güncel."); },
+  modelEkle: async () => {
+    if (inen) return not("Önce süren indirme bitsin.");
+    const g = await metinSor({ baslik: "Hugging Face bağlantısını yapıştır", tek: true, uzun: true });
+    const depo = g?.trim().match(/^(?:https?:\/\/huggingface\.co\/)?([\w.-]+\/[\w.-]+)/)?.[1];
+    if (!g) return;
+    if (!depo) throw new Error("Bağlantı şöyle olmalı: huggingface.co/isim/model");
+    not("Depoya bakılıyor");
+    const h = await yerel("hfBak", { depo }), m = modelTani(h.depo, h.surum, h.agac);
+    if (indirilen.some(x => x.id === m.id)) return not("Bu model zaten telefonda.");
+    if (await onayla(`${m.ad} (${m.tur}, ${yer(boyut(m))}) bulundu. Uygulamada denenmemiş bir model, bozuksa uygulama kapanabilir. İnsin mi?`, "İndir")) return modelIndir(m);
+  },
   kutuYenile: async () => { not("Parça kutusuna bakılıyor"); await kutuyuYenile(); if (sayfa.ad === "kutu") kutu(); not("Parça kutusu güncel."); },
   parcaKur: async b => { b.textContent = "İniyor"; try { await kur(katalog.find(m => m.id === b.dataset.id), uzakVar); not("Parça kuruldu."); } finally { if (sayfa.ad === "kutu") kutu(); } },
   parcaSil: async b => {
@@ -352,7 +454,11 @@ const E = {
 async function blokAyar(i) {
   const t = taslak.parcalar[i], m = parcaBul(t.id);
   for (const a of m?.ayarlar || []) {
-    const v = await secim(a.ad, a.secenekler, t.ayar[a.id]);
+    const l = secenekler(a, t);
+    if (!l.some(s => s.deger === t.ayar[a.id])) t.ayar[a.id] = a.varsayilan;
+    if (a.dinamik) l.push({ deger: "+", ad: "Başka model indir" });
+    const v = await secim(a.ad, l, t.ayar[a.id]);
+    if (v === "+") return git("modeller", { dil: kok2(t.ayar.dil), taslaga: true });
     if (v === null) break;
     t.ayar[a.id] = v;
   }
@@ -363,7 +469,8 @@ function geriGit() {
   if (!ortu.hidden) { if (!ortu.dataset.kilit) ortuKapat(); return true; }
   if (sayfa.ad === "araclar") return false;
   if (sayfa.ad === "kosu" && kosan?.hata) kosan = null;
-  git(sayfa.ad === "sonuc" ? "gecmis" : "araclar");
+  if (sayfa.ad === "modeller" && sayfa.veri?.taslaga) git("kur");
+  else git(sayfa.ad === "sonuc" ? "gecmis" : "araclar");
   return true;
 }
 window.__geri = geriGit;
@@ -375,6 +482,8 @@ window.__geri = geriGit;
   // Uygulamayla gelen parcalar ilk acilista ve yeni surumlerinde kendiliginden kurulur; kullanicinin kaldirdigi geri gelmez.
   for (const m of katalog) if (!kayitli || (D.kurulu[m.id] && D.kurulu[m.id].surum < m.surum)) await kur(m, false);
   if (!kayitli) { D.araclar = HAZIR.map(h => ({ id: yeniId(), ad: h.ad, parcalar: h.parcalar.map(p => takili(...p)) })); await kaydet(); }
+  M = JSON.parse(await yerel("varlik", { ad: "modeller.json" }));
+  await modelYenile();
   temaUygula();
   git("araclar");
 })().catch(e => { ekran.textContent = "Uygulama açılamadı: " + e.message; });

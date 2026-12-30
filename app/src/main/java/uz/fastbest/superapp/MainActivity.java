@@ -125,7 +125,8 @@ public final class MainActivity extends Activity {
                 }
             });
         }
-        @JavascriptInterface public void durdur() { for (Calisan c : isler.values()) c.durdu = true; }
+        @JavascriptInterface public void durdur() { for (Calisan c : isler.values()) if (!c.id.startsWith("m")) c.durdu = true; }
+        @JavascriptInterface public void biriniDurdur(String id) { Calisan c = isler.get(id); if (c != null) c.durdu = true; }
     }
 
     private static final Object BEKLE = new Object();
@@ -183,6 +184,12 @@ public final class MainActivity extends Activity {
                 return new JSONObject().put("dosya", f.getName()).put("ad", "Kayıt");
             }
             case "sesMetin": return motor.sesMetin(v, is);
+            case "modelMetin": return motor.modelMetin(v, is);
+            case "modelIndir": motor.modeller.indir(v, is); return null;
+            case "modelListe": return motor.modeller.liste();
+            case "modelSil": motor.modeller.sil(v.getString("id")); return null;
+            case "hfBak": return motor.hfBak(v.getString("depo"));
+            case "cihaz": return motor.cihaz();
             case "paketListe": return motor.paketListe();
             case "paketSil": motor.paketSil(v.getString("id")); return null;
             case "cevir": return motor.cevir(v, is);

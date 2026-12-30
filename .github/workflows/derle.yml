@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Parca kutusu denetimi
         run: python3 araclar/katalog.py --denetle
+      - name: sherpa-onnx motorunu indir
+        run: |
+          mkdir -p app/libs
+          curl -sfL -o app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
+          echo "$(cat yerel/sherpa-onnx.sha256)  app/libs/sherpa-onnx.aar" | sha256sum -c
       - name: Ses motorunu derle
         run: bash yerel/derle.sh
       - uses: actions/setup-java@v4

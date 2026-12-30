@@ -41,6 +41,8 @@ def duz(s, d):
     if d == "tr": s = s.replace("I", "ı").replace("İ", "i")
     s = s.lower().replace("i̇", "i").replace("ё", "е")
     s = re.sub(r"[ʻʼ'‘’`´ʿʾ]", "", s)
+    if d == "uz":
+        for a, b in (("ş", "sh"), ("ç", "ch"), ("ö", "o"), ("ğ", "g")): s = s.replace(a, b)
     if d == "ar": s = re.sub(r"[\u064b-\u065f\u0670\u0640]", "", s); s = re.sub("[أإآ]", "ا", s)
     return re.sub(r"[^\w\s]", " ", s).replace("_", " ").split()
 

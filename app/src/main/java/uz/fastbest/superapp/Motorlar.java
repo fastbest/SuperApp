@@ -36,6 +36,7 @@ import org.json.JSONObject;
 final class Motorlar {
     private final Context b;
     final File dosyalar, paketler;
+    final Modeller modeller;
     private TextToSpeech tts;
 
     Motorlar(Context c) {
@@ -44,6 +45,7 @@ final class Motorlar {
         paketler = new File(c.getFilesDir(), "paket");
         dosyalar.mkdirs();
         paketler.mkdirs();
+        modeller = new Modeller(new File(c.getFilesDir(), "model"));
     }
 
     void eskileriSil() {
@@ -100,12 +102,7 @@ final class Motorlar {
         if (!ad.matches("[a-z0-9-]{1,40}")) throw new Hata("Dil paketi adı hatalı.");
         File model = new File(paketler, ad + ".tzf");
         Indirici.paket(url, p.getString("sha256"), p.getLong("boyut"), model, is);
-        File vad = new File(paketler, "vad.onnx");
-        if (!vad.exists()) {
-            File y = new File(paketler, "vad.yarim");
-            try (InputStream g = b.getAssets().open("motor/vad.onnx"); OutputStream c = new FileOutputStream(y)) { kopyala(g, c); }
-            if (!y.renameTo(vad)) throw new Hata("Dosya kaydedilemedi.");
-        }
+        File vad = varlik("vad.onnx");
         is.ilerleme(-1, "Dil paketi açılıyor");
         JSONArray sonuc = new JSONArray();
         long m = 0, f = 0;
@@ -129,6 +126,35 @@ final class Motorlar {
             if (m != 0) TinyAsr.birak(m);
         }
         return sonuc;
+    }
+
+    /** Uygulamayla gelen kucuk motor dosyasini diske cikarir. */
+    private File varlik(String ad) throws IOException {
+        File f = new File(paketler, ad);
+        if (f.exists()) return f;
+        File y = new File(paketler, ad + ".yarim");
+        try (InputStream g = b.getAssets().open("motor/" + ad); OutputStream c = new FileOutputStream(y)) { kopyala(g, c); }
+        if (!y.renameTo(f)) throw new Hata("Dosya kaydedilemedi.");
+        return f;
+    }
+
+    JSONArray modelMetin(JSONObject v, Is is) throws Exception {
+        File ses = dosya(v.getString("dosya"));
+        String id = v.getString("model");
+        return Sherpa.coz(modeller.klasor(id), modeller.bul(id), v.getString("dil"), ses, varlik("sherpa-vad.onnx"), is);
+    }
+
+    JSONObject cihaz() throws JSONException {
+        android.app.ActivityManager.MemoryInfo m = new android.app.ActivityManager.MemoryInfo();
+        b.getSystemService(android.app.ActivityManager.class).getMemoryInfo(m);
+        return new JSONObject().put("bellek", m.totalMem / 1_000_000).put("bos", dosyalar.getUsableSpace() / 1_000_000);
+    }
+
+    /** Hugging Face deposundaki dosya listesi. */
+    JSONObject hfBak(String depo) throws Exception {
+        if (!depo.matches("[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")) throw new Hata("Bağlantı anlaşılamadı.");
+        String k = "https://huggingface.co/api/models/" + depo, surum = new JSONObject(Indirici.hfMetin(k)).getString("sha");
+        return new JSONObject().put("depo", depo).put("surum", surum).put("agac", new JSONArray(Indirici.hfMetin(k + "/tree/" + surum + "?recursive=1")));
     }
 
     private static void topla(long f, JSONArray s, Is is) throws Hata, JSONException {

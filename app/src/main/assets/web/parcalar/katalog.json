@@ -343,10 +343,10 @@
   },
   {
    "id": "sesten-metne",
-   "surum": 1,
-   "cekirdek": 1,
+   "surum": 2,
+   "cekirdek": 2,
    "ad": "Sesten metne",
-   "aciklama": "Konuşmayı saniyeleriyle yazıya döker. İnternetsiz çalışır, her dil paketi bir kez iner.",
+   "aciklama": "Konuşmayı saniyeleriyle yazıya döker. İnternetsiz çalışır. Modelini kendin seçersin.",
    "simge": "yazi",
    "girer": "ses",
    "cikar": "metin",
@@ -413,9 +413,33 @@
       {
        "deger": "uk",
        "ad": "Ukraynaca"
+      },
+      {
+       "deger": "zh",
+       "ad": "Çince"
+      },
+      {
+       "deger": "ja",
+       "ad": "Japonca"
+      },
+      {
+       "deger": "ko",
+       "ad": "Korece"
       }
      ],
      "varsayilan": "uz-Latn"
+    },
+    {
+     "id": "model",
+     "ad": "Model",
+     "dinamik": "modeller",
+     "secenekler": [
+      {
+       "deger": "tinyasr",
+       "ad": "TinyASR"
+      }
+     ],
+     "varsayilan": "tinyasr"
     }
    ],
    "paketler": [
@@ -496,10 +520,37 @@
      "diller": [
       "fa"
      ]
+    },
+    {
+     "id": "zh",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/zh.tzf.gz",
+     "sha256": "5c381dab6ed388ac485c957835e3fe0d67edaebf00c98163b0666dabab478eea",
+     "boyut": 37248441,
+     "diller": [
+      "zh"
+     ]
+    },
+    {
+     "id": "ja",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ja.tzf.gz",
+     "sha256": "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7",
+     "boyut": 38764152,
+     "diller": [
+      "ja"
+     ]
+    },
+    {
+     "id": "ko",
+     "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ko.tzf.gz",
+     "sha256": "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0",
+     "boyut": 37771646,
+     "diller": [
+      "ko"
+     ]
     }
    ],
-   "kaynak": "TinyASR (Telegram), Apache 2.0",
-   "sha256": "2ac88dfafb605060a663b1545f6473e76e34c77c24447379f256208c58429f28"
+   "kaynak": "TinyASR ve Modeller ekranındaki modeller",
+   "sha256": "e3031a56b83b269c1a17fda9a958271829d5d613f9a9bdddf96201d2451fc4c0"
   }
  ]
 }

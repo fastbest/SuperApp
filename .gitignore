@@ -4,3 +4,4 @@ target/
 app/src/main/jniLibs/
 tinyasr/
 *.apk
+app/libs/

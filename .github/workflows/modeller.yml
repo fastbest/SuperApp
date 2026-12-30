@@ -1,9 +1,11 @@
 name: Modelleri Olc
 on:
   workflow_dispatch:
+    inputs:
+      id: { description: "Yalnizca bu model (bos: hepsi)", required: false }
   push:
     branches: [main]
-    paths: ["araclar/model*", "araclar/tiny_olc.c", ".github/workflows/modeller.yml"]
+    paths: ["araclar/tiny_olc.c"]
 permissions:
   contents: write
 jobs:
@@ -14,7 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: l
-        run: echo "liste=$(python3 -c 'import json;print(json.dumps(["tinyasr"]+[m["id"] for m in json.load(open("araclar/model-kaynak.json"))]))')" >> $GITHUB_OUTPUT
+        env: { ID: "${{ inputs.id }}" }
+        run: echo "liste=$(python3 -c 'import json,os;i=os.environ["ID"];print(json.dumps([i] if i else ["tinyasr"]+[m["id"] for m in json.load(open("araclar/model-kaynak.json"))]))')" >> $GITHUB_OUTPUT
       - run: pip install -q numpy soundfile && python3 araclar/model_olc.py hazirla
       - uses: actions/upload-artifact@v4
         with: { name: ses, path: ses }
@@ -54,6 +57,11 @@ jobs:
       - run: |
           python3 -c "
           import json,glob
-          json.dump([json.load(open(f)) for f in sorted(glob.glob('sonuc/*.json'))],open('araclar/olcumler.json','w'),ensure_ascii=False,indent=1)"
+          y='araclar/olcumler.json'
+          try: e={x['id']:x for x in json.load(open(y))}
+          except Exception: e={}
+          for f in glob.glob('sonuc/*.json'):
+              x=json.load(open(f)); e[x['id']]=x
+          json.dump([e[k] for k in sorted(e)],open(y,'w'),ensure_ascii=False,indent=1)"
           git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add araclar/olcumler.json; git commit -qm "Model olcumleri" && git pull -q --rebase && git push -q || true

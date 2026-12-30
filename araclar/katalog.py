@@ -18,6 +18,20 @@ for f in sorted(K.glob("*.js")):
         if a["varsayilan"] not in [s["deger"] for s in a["secenekler"]]: sys.exit(f"{f.name}: {a['id']} varsayilani yok")
     m["sha256"] = hashlib.sha256(ham).hexdigest()
     liste.append(m)
+# Model listesi: elle yazilan tanim + GitHub'daki olcum
+A = K.parents[5] / "araclar"
+olc = {o["id"]: o for o in json.loads((A / "olcumler.json").read_text())}
+modeller = []
+for m in json.loads((A / "model-kaynak.json").read_text()):
+    o = olc.get(m["id"])
+    if not o or not o.get("dosyalar"): print("atlandi (olculmedi):", m["id"]); continue
+    modeller.append({**{k: m[k] for k in ("id", "ad", "yapan", "aciklama", "tur", "diller")}, "depo": o["depo"], "surum": o["surum"],
+                     "bellek": o["bellek"], "olcum": o["olcum"], "dosyalar": o["dosyalar"]})
+mhedef = K / "modeller.json"
+myeni = json.dumps({"tinyasr": olc["tinyasr"]["olcum"], "modeller": modeller}, ensure_ascii=False, indent=1) + "\n"
+if "--denetle" in sys.argv:
+    if not mhedef.exists() or mhedef.read_text() != myeni: sys.exit("modeller.json eski")
+else: mhedef.write_text(myeni); print(len(modeller), "model")
 yeni = json.dumps({"surum": 1, "parcalar": liste}, ensure_ascii=False, indent=1) + "\n"
 hedef = K / "katalog.json"
 if "--denetle" in sys.argv:

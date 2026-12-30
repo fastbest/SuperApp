@@ -1,10 +1,10 @@
 /*PARCA
 {
  "id": "sesten-metne",
- "surum": 1,
- "cekirdek": 1,
+ "surum": 2,
+ "cekirdek": 2,
  "ad": "Sesten metne",
- "aciklama": "Konuşmayı saniyeleriyle yazıya döker. İnternetsiz çalışır, her dil paketi bir kez iner.",
+ "aciklama": "Konuşmayı saniyeleriyle yazıya döker. İnternetsiz çalışır. Modelini kendin seçersin.",
  "simge": "yazi",
  "girer": "ses",
  "cikar": "metin",
@@ -71,9 +71,33 @@
     {
      "deger": "uk",
      "ad": "Ukraynaca"
+    },
+    {
+     "deger": "zh",
+     "ad": "Çince"
+    },
+    {
+     "deger": "ja",
+     "ad": "Japonca"
+    },
+    {
+     "deger": "ko",
+     "ad": "Korece"
     }
    ],
    "varsayilan": "uz-Latn"
+  },
+  {
+   "id": "model",
+   "ad": "Model",
+   "dinamik": "modeller",
+   "secenekler": [
+    {
+     "deger": "tinyasr",
+     "ad": "TinyASR"
+    }
+   ],
+   "varsayilan": "tinyasr"
   }
  ],
  "paketler": [
@@ -154,24 +178,62 @@
    "diller": [
     "fa"
    ]
+  },
+  {
+   "id": "zh",
+   "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/zh.tzf.gz",
+   "sha256": "5c381dab6ed388ac485c957835e3fe0d67edaebf00c98163b0666dabab478eea",
+   "boyut": 37248441,
+   "diller": [
+    "zh"
+   ]
+  },
+  {
+   "id": "ja",
+   "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ja.tzf.gz",
+   "sha256": "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7",
+   "boyut": 38764152,
+   "diller": [
+    "ja"
+   ]
+  },
+  {
+   "id": "ko",
+   "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/ko.tzf.gz",
+   "sha256": "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0",
+   "boyut": 37771646,
+   "diller": [
+    "ko"
+   ]
   }
  ],
- "kaynak": "TinyASR (Telegram), Apache 2.0"
+ "kaynak": "TinyASR ve Modeller ekranındaki modeller"
 }
 */
 parca(async (girdi, ayar, arac) => {
-  const paket = arac.paketler.find(p => p.diller.includes(ayar.dil));
-  if (!paket) throw new Error("Bu dilin paketi yok.");
-  const sozler = await arac.cagir("sesMetin", { dosya: girdi.dosya, dil: ayar.dil, paket });
+  const tiny = !ayar.model || ayar.model === "tinyasr";
   const satirlar = [];
-  let s = null;
-  // Kelimeler; cümle sonunda, uzun duraklamada veya satır çok uzayınca bölünür.
-  for (const k of sozler) {
-    const t = (k.text || "").trim();
-    if (!t) continue;
-    if (s && (k.start - s.s > 1.2 || (/[.!?؟。…]["”»)]?$/.test(s.m) && s.m.length > 12) || s.m.length > 220)) s = null;
-    if (!s) satirlar.push(s = { m: t, b: k.start, s: k.end });
-    else { s.m += (k.join ? "" : " ") + t; s.s = k.end; }
+  if (tiny) {
+    const paket = arac.paketler.find(p => p.diller.includes(ayar.dil));
+    if (!paket) throw new Error("Bu dilin paketi yok.");
+    const sozler = await arac.cagir("sesMetin", { dosya: girdi.dosya, dil: ayar.dil, paket });
+    let s = null;
+    // Kelimeler; cümle sonunda, uzun duraklamada veya satır çok uzayınca bölünür.
+    for (const k of sozler) {
+      const t = (k.text || "").trim();
+      if (!t) continue;
+      if (s && (k.start - s.s > 1.2 || (/[.!?؟。…]["”»)]?$/.test(s.m) && s.m.length > 12) || s.m.length > 220)) s = null;
+      if (!s) satirlar.push(s = { m: t, b: k.start, s: k.end });
+      else { s.m += (k.join ? "" : " ") + t; s.s = k.end; }
+    }
+    // TinyASR Özbekçeyi yeni alfabeyle yazar; yaygın yazıma çevrilir.
+    if (ayar.dil.startsWith("uz-Lat")) {
+      const Y = { ş: "sh", Ş: "Sh", ç: "ch", Ç: "Ch", ö: "o‘", Ö: "O‘", ğ: "g‘", Ğ: "G‘" };
+      for (const x of satirlar) x.m = x.m.replace(/[şŞçÇöÖğĞ]/g, h => Y[h]);
+    }
+  } else {
+    const l = await arac.cagir("modelMetin", { dosya: girdi.dosya, dil: ayar.dil.split("-")[0], model: ayar.model });
+    for (const k of l) satirlar.push({ m: k.text, b: k.start, s: k.end });
   }
   if (!satirlar.length) throw new Error("Bu kayıtta konuşma bulunamadı.");
   return { tur: "metin", satirlar, dil: ayar.dil, ses: girdi.dosya, baslik: girdi.baslik };
