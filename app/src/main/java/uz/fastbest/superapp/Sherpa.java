@@ -17,6 +17,18 @@ import org.json.JSONObject;
 final class Sherpa {
     private static final int PENCERE = 512;
 
+    /** Son 45 saniyenin sesi. Konusma algilayici kelime basini kirpabildigi icin parcalar buradan biraz genis alinir. */
+    private static final class Halka {
+        final float[] b = new float[45 * Ornekleyici.HEDEF];
+        long yazilan, sonBitis;
+        void ekle(float[] p) { for (float x : p) b[(int) (yazilan++ % b.length)] = x; }
+        float[] al(long bas, long son) {
+            float[] c = new float[(int) (son - bas)];
+            for (int i = 0; i < c.length; i++) c[i] = b[(int) ((bas + i) % b.length)];
+            return c;
+        }
+    }
+
     static JSONArray coz(File klasor, JSONObject model, String dil, File ses, File vadDosya, Is is) throws Exception {
         is.ilerleme(-1, "Model açılıyor");
         OfflineRecognizer r = null;
@@ -27,6 +39,7 @@ final class Sherpa {
             r = new OfflineRecognizer(null, c);
             SileroVadModelConfig s = new SileroVadModelConfig();
             s.setModel(vadDosya.getPath());
+            s.setThreshold(0.4f);
             s.setMinSilenceDuration(0.4f);
             s.setMaxSpeechDuration(20f);
             VadModelConfig vc = new VadModelConfig();
@@ -36,6 +49,7 @@ final class Sherpa {
             final Vad vv = v;
             JSONArray sonuc = new JSONArray();
             float[] tampon = new float[PENCERE];
+            Halka halka = new Halka();
             int[] dolu = {0}, son = {-2};
             SesCozucu.coz(ses, is, (pcm, n, saniye, toplam) -> {
                 for (int i = 0; i < n; ) {
@@ -43,13 +57,24 @@ final class Sherpa {
                     System.arraycopy(pcm, i, tampon, dolu[0], k);
                     i += k;
                     dolu[0] += k;
-                    if (dolu[0] == PENCERE) { vv.acceptWaveform(tampon.clone()); dolu[0] = 0; topla(rr, vv, sonuc, is); }
+                    if (dolu[0] == PENCERE) {
+                        float[] p = tampon.clone();
+                        halka.ekle(p);
+                        vv.acceptWaveform(p);
+                        dolu[0] = 0;
+                        topla(rr, vv, halka, sonuc, is);
+                    }
                 }
                 int y = toplam > 0 ? (int) Math.min(99, saniye * 100 / toplam) : -1;
                 if (y != son[0]) { son[0] = y; is.ilerleme(y, "Yazıya dökülüyor"); }
             });
+            if (dolu[0] > 0) {
+                java.util.Arrays.fill(tampon, dolu[0], PENCERE, 0);
+                halka.ekle(tampon);
+                v.acceptWaveform(tampon.clone());
+            }
             v.flush();
-            topla(r, v, sonuc, is);
+            topla(r, v, halka, sonuc, is);
             return sonuc;
         } catch (UnsatisfiedLinkError e) {
             throw new Hata("Bu motor telefonunda çalışmıyor (64 bit ARM gerekir).");
@@ -61,19 +86,23 @@ final class Sherpa {
         }
     }
 
-    private static void topla(OfflineRecognizer r, Vad v, JSONArray sonuc, Is is) throws Hata, JSONException {
+    private static void topla(OfflineRecognizer r, Vad v, Halka h, JSONArray sonuc, Is is) throws Hata, JSONException {
         while (!v.empty()) {
             is.denetle();
             SpeechSegment p = v.front();
             v.pop();
+            // Basa 0,4 sn, sona 0,2 sn pay; onceki parcaya tasmaz.
+            long bas = Math.max(Math.max(h.sonBitis, h.yazilan - h.b.length), p.getStart() - Ornekleyici.HEDEF * 2 / 5);
+            long bit = Math.min(h.yazilan, p.getStart() + p.getSamples().length + Ornekleyici.HEDEF / 5);
+            if (bit <= bas) continue;
+            h.sonBitis = bit;
             OfflineStream s = r.createStream();
             try {
-                s.acceptWaveform(p.getSamples(), Ornekleyici.HEDEF);
+                s.acceptWaveform(h.al(bas, bit), Ornekleyici.HEDEF);
                 r.decode(s);
                 String m = r.getResult(s).getText().trim();
                 if (m.isEmpty()) continue;
-                double b = p.getStart() / (double) Ornekleyici.HEDEF;
-                sonuc.put(new JSONObject().put("text", m).put("start", b).put("end", b + p.getSamples().length / (double) Ornekleyici.HEDEF));
+                sonuc.put(new JSONObject().put("text", m).put("start", bas / (double) Ornekleyici.HEDEF).put("end", bit / (double) Ornekleyici.HEDEF));
             } finally { s.release(); }
         }
     }

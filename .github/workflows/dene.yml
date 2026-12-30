@@ -26,7 +26,7 @@ jobs:
       - if: matrix.tur == 'x86'
         run: |
           mkdir -p app/libs; curl -sfL -o app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
-          ABI=x86_64 gradle -q assembleDebug --no-daemon; cp app/build/outputs/apk/debug/app-debug.apk SuperApp.apk
+          export ABI=x86_64; bash yerel/derle.sh; gradle -q assembleDebug --no-daemon; cp app/build/outputs/apk/debug/app-debug.apk SuperApp.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
