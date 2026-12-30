@@ -1,0 +1,59 @@
+name: Modelleri Olc
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["araclar/model*", "araclar/tiny_olc.c", ".github/workflows/modeller.yml"]
+permissions:
+  contents: write
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "liste=$(python3 -c 'import json;print(json.dumps(["tinyasr"]+[m["id"] for m in json.load(open("araclar/model-kaynak.json"))]))')" >> $GITHUB_OUTPUT
+      - run: pip install -q numpy soundfile && python3 araclar/model_olc.py hazirla
+      - uses: actions/upload-artifact@v4
+        with: { name: ses, path: ses }
+  olc:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ses, path: ses }
+      - run: pip install -q numpy sherpa-onnx && pip list 2>/dev/null | grep -i sherpa
+      - if: matrix.id == 'tinyasr'
+        run: |
+          S=c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+          git clone --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr tinyasr
+          git -C tinyasr sparse-checkout set src include && git -C tinyasr checkout -q $S
+          cargo build -q --release --features c-api --manifest-path tinyasr/Cargo.toml
+          gcc -O2 araclar/tiny_olc.c -Itinyasr/include tinyasr/target/release/libtinyasr.a -lm -ldl -lpthread -o h
+          cp app/src/main/assets/motor/vad.onnx . ; mkdir tiny
+          for p in uz tr-az ar en-ru-uk; do curl -sfL https://raw.githubusercontent.com/dkaraush/tinyasr/$S/models/$p.tzf.gz | gunzip > tiny/$p.tzf; done
+      - run: python3 araclar/model_olc.py ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "sonuc-${{ matrix.id }}", path: sonuc }
+  topla:
+    needs: olc
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "sonuc-*", path: sonuc, merge-multiple: true }
+      - run: |
+          python3 -c "
+          import json,glob
+          json.dump([json.load(open(f)) for f in sorted(glob.glob('sonuc/*.json'))],open('araclar/olcumler.json','w'),ensure_ascii=False,indent=1)"
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add araclar/olcumler.json; git commit -qm "Model olcumleri" && git pull -q --rebase && git push -q || true

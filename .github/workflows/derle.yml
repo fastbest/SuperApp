@@ -2,6 +2,7 @@ name: APK Derle
 on:
   push:
     branches: [main]
+    paths-ignore: ["araclar/**", ".github/workflows/modeller.yml", "README.md"]
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,0 +1,321 @@
+[
+ {
+  "id": "gigaam-uz",
+  "ad": "GigaAM Özbekçe",
+  "aciklama": "",
+  "depo": [
+   "Alex13/sherpa-onnx-gigaam-uzbek-600m"
+  ],
+  "tur": "nemo_ctc",
+  "diller": [
+   "uz"
+  ]
+ },
+ {
+  "id": "gigaam-coklu",
+  "ad": "GigaAM Çok Dilli v2",
+  "aciklama": "",
+  "depo": [
+   "Gramjr/GigaAM-Multilingual-v2-sherpa-onnx"
+  ],
+  "tur": "nemo_transducer",
+  "diller": [
+   "ru",
+   "kk",
+   "uz",
+   "ky",
+   "en"
+  ]
+ },
+ {
+  "id": "gigaam-ru",
+  "ad": "GigaAM v3 Rusça",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16",
+   "csukuangfj2/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16"
+  ],
+  "tur": "nemo_transducer",
+  "diller": [
+   "ru"
+  ]
+ },
+ {
+  "id": "qwen3",
+  "ad": "Qwen3 ASR 0.6B",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
+   "csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25"
+  ],
+  "tur": "qwen3",
+  "diller": [
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "fa"
+  ]
+ },
+ {
+  "id": "omni-300m",
+  "ad": "Omnilingual 300M",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"
+  ],
+  "tur": "omnilingual",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk",
+   "ky"
+  ]
+ },
+ {
+  "id": "omni-1b",
+  "ad": "Omnilingual 1B",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+   "csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12",
+   "csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-int8-2025-11-12"
+  ],
+  "tur": "omnilingual",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk",
+   "ky"
+  ]
+ },
+ {
+  "id": "cohere",
+  "ad": "Cohere Transcribe",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01",
+   "csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01"
+  ],
+  "tur": "cohere",
+  "diller": [
+   "ar",
+   "en"
+  ]
+ },
+ {
+  "id": "parakeet",
+  "ad": "Parakeet TDT v3",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+   "csukuangfj2/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"
+  ],
+  "tur": "nemo_transducer",
+  "diller": [
+   "ru",
+   "uk",
+   "en"
+  ]
+ },
+ {
+  "id": "moonshine-ar",
+  "ad": "Moonshine Arapça",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27",
+   "csukuangfj2/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27"
+  ],
+  "tur": "moonshine",
+  "diller": [
+   "ar"
+  ]
+ },
+ {
+  "id": "moonshine-en",
+  "ad": "Moonshine İngilizce",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
+   "csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27"
+  ],
+  "tur": "moonshine",
+  "diller": [
+   "en"
+  ]
+ },
+ {
+  "id": "sensevoice",
+  "ad": "SenseVoice",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
+   "csukuangfj2/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09"
+  ],
+  "tur": "sense_voice",
+  "diller": [
+   "en",
+   "zh",
+   "ja",
+   "ko"
+  ]
+ },
+ {
+  "id": "whisper-tiny",
+  "ad": "Whisper Tiny",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-tiny",
+   "csukuangfj2/sherpa-onnx-whisper-tiny"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ },
+ {
+  "id": "whisper-base",
+  "ad": "Whisper Base",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-base",
+   "csukuangfj2/sherpa-onnx-whisper-base"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ },
+ {
+  "id": "whisper-small",
+  "ad": "Whisper Small",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-small",
+   "csukuangfj2/sherpa-onnx-whisper-small"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ },
+ {
+  "id": "whisper-medium",
+  "ad": "Whisper Medium",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-medium",
+   "csukuangfj2/sherpa-onnx-whisper-medium"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ },
+ {
+  "id": "whisper-turbo",
+  "ad": "Whisper Large v3 Turbo",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-turbo",
+   "csukuangfj2/sherpa-onnx-whisper-turbo"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ },
+ {
+  "id": "whisper-large-v3",
+  "ad": "Whisper Large v3",
+  "aciklama": "",
+  "depo": [
+   "csukuangfj/sherpa-onnx-whisper-large-v3",
+   "csukuangfj2/sherpa-onnx-whisper-large-v3"
+  ],
+  "tur": "whisper",
+  "diller": [
+   "uz",
+   "tr",
+   "ar",
+   "ru",
+   "en",
+   "az",
+   "kk",
+   "tg",
+   "tk",
+   "fa",
+   "uk"
+  ]
+ }
+]
