@@ -446,23 +446,23 @@
   "id": "tinyasr",
   "olcum": {
    "uz": {
-    "wer": 37.8,
-    "hiz": 39.0
+    "wer": 9.4,
+    "hiz": 20.1
    },
    "tr": {
     "wer": 6.1,
-    "hiz": 40.4
+    "hiz": 20.9
    },
    "ar": {
     "wer": 6.8,
-    "hiz": 36.0
+    "hiz": 19.1
    },
    "ru": {
     "wer": 6.4,
-    "hiz": 47.7
+    "hiz": 25.6
    }
   },
-  "bellek": 44
+  "bellek": 43
  },
  {
   "id": "whisper-base",
