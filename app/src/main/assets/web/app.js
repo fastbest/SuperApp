@@ -81,6 +81,12 @@ const arac={paketler:d.paketler||[],bicimle,cagir:(islem,veri={})=>new Promise((
 try{if(!f)throw new Error("Parça bozuk.");postMessage({t:"bitti",v:await f(d.girdi,d.ayar,arac)})}catch(x){postMessage({t:"hata",m:String(x&&x.message||x)})}};
 `;
 let kosan = null;
+// Agir model uygulamayi kapatirsa sonraki acilista nedenini soyleyebilmek icin iz birakir.
+async function modelleCoz(v, ilerle) {
+  await yaz("model-izi", v.model);
+  try { return await yerel("modelMetin", v, ilerle); }
+  finally { yerel("depoSil", { ad: "model-izi" }).catch(() => {}); }
+}
 async function parcaCalistir(t, girdi, ilerle) {
   const m = parcaBul(t.id);
   if (!m) throw new Error("Bu parça kurulu değil: " + t.id);
@@ -101,7 +107,7 @@ async function parcaCalistir(t, girdi, ilerle) {
         else if (d.t === "cagir") {
           try {
             if (!Object.hasOwn(IZIN, d.islem) || (IZIN[d.islem] && !m.izinler.includes(IZIN[d.islem]))) throw new Error(m.ad + " parçasının buna izni yok.");
-            const v = d.islem === "sor" ? await metinSor(d.veri) : d.islem === "mikrofon" ? await mikrofon() : await yerel(d.islem, d.veri, ilerle);
+            const v = d.islem === "sor" ? await metinSor(d.veri) : d.islem === "mikrofon" ? await mikrofon() : d.islem === "modelMetin" ? await modelleCoz(d.veri, ilerle) : await yerel(d.islem, d.veri, ilerle);
             w.postMessage({ t: "yanit", id: d.id, iyi: true, v });
           } catch (x) { w.postMessage({ t: "yanit", id: d.id, iyi: false, v: x.message }); }
         }
@@ -486,4 +492,11 @@ window.__geri = geriGit;
   await modelYenile();
   temaUygula();
   git("araclar");
+  const iz = await oku("model-izi", null);
+  if (iz) {
+    await yerel("depoSil", { ad: "model-izi" });
+    const ad = indirilen.find(m => m.id === iz)?.ad || "Model";
+    const t = tabaka(`<h2>${kac(ad)} çalışırken uygulama kapandı</h2><p>Kapatan sen değilsen model bu telefona ağır gelmiş olabilir. Daha küçük bir model veya TinyASR dene.</p><button class="dug ana">Tamam</button>`);
+    t.querySelector("button").onclick = ortuKapat;
+  }
 })().catch(e => { ekran.textContent = "Uygulama açılamadı: " + e.message; });
