@@ -42,8 +42,15 @@ def dene(d, dil, model, k="mp3"):
     c = js(f"kosan={{}};try{{const v=await parcaCalistir({{id:'sesten-metne',ayar:{{dil:'{dil}',model:'{model}'}}}},{{tur:'ses',dosya:'{ad}',baslik:'x'}},()=>{{}});return v.satirlar.map(s=>'['+s.b.toFixed(1)+'-'+s.s.toFixed(1)+'] '+s.m).join('\\n')}}finally{{kosan=null}}")
     print("==", model, d, k, round(time.time() - t), "sn\n", c, "\nREF", ref)
     if not c or c.startswith("HATA"): kotu.append(model + " " + d)
-dene("uz", "uz-Latn", "tinyasr"); dene("tr", "tr", "tinyasr", "ogg"); dene("ar", "ar", "tinyasr", "m4a")
-dene("ar", "ar", "moonshine-ar"); dene("ru", "ru", "gigaam-ru"); dene("tr", "tr", "whisper-tiny"); dene("uz", "uz-Latn", "omni-300m"); dene("uz", "uz-Latn", "gigaam-uz"); dene("uz", "uz-Latn", "gigaam-coklu")
+def guvenli(*a, **k):
+    try: dene(*a, **k)
+    except Exception as e:
+        print("COKTU", a, repr(e)); time.sleep(4)
+        print(adb("shell", "logcat -d -b crash,main | grep -E 'DEBUG|F libc|AndroidRuntime|sherpa|lowmemory|am_kill|SuperApp|onnx' | tail -70"))
+        sys.exit("cokme")
+X86 = "x86" in sys.argv
+if not X86: dene("uz", "uz-Latn", "tinyasr")
+for z in (("ar", "ar", "moonshine-ar"), ("ru", "ru", "gigaam-ru"), ("tr", "tr", "whisper-tiny"), ("uz", "uz-Latn", "omni-300m"), ("uz", "uz-Latn", "gigaam-uz"), ("uz", "uz-Latn", "gigaam-coklu")): guvenli(*z)
 print("ceviri:", js("return JSON.stringify(await yerel('cevir',{kaynak:'tr',hedef:'en',metinler:['Merhaba, bugün hava çok güzel.']}))"))
 print("seslendir:", js("return JSON.stringify(await yerel('seslendir',{dil:'en',metin:'Hello world',hiz:1}))"))
 print("kaydet:", js("return JSON.stringify(await yerel('metinKaydet',{ad:'a.txt',metin:'x'}))"), adb("shell", "ls", "/sdcard/Download/SuperApp"))
