@@ -254,7 +254,7 @@ let modelDil = "uz";
 const boyut = m => m.dosyalar.reduce((t, d) => t + d.boyut, 0);
 const yer = b => b >= 1e9 ? (b / 1e9).toLocaleString("tr", { maximumFractionDigits: 1 }) + " GB" : Math.round(b / 1e6) + " MB";
 const hizYazi = h => h >= 20 ? "çok hızlı" : h >= 7 ? "hızlı" : h >= 3 ? "orta hızda" : "yavaş";
-const olcumYazi = o => o ? `Testte 100 kelimede ${Math.round(o.wer) || 1} hata, ${hizYazi(o.hiz)}` : "";
+const olcumYazi = o => o ? `Testte 100 kelimede ${Math.round(o.wer) || 1} hata, ${hizYazi(o.hiz)}` : "Bu dilde ölçülmedi";
 const agir = m => m.bellek && cihaz.bellek && m.bellek > cihaz.bellek * .4;
 async function modelYenile() { [indirilen, cihaz] = await Promise.all([yerel("modelListe"), yerel("cihaz")]); }
 function modelEkrani(v) {

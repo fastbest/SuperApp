@@ -26,7 +26,8 @@ for m in json.loads((A / "model-kaynak.json").read_text()):
     o = olc.get(m["id"])
     if not o or not o.get("dosyalar"): print("atlandi (olculmedi):", m["id"]); continue
     modeller.append({**{k: m[k] for k in ("id", "ad", "yapan", "aciklama", "tur", "diller")}, "depo": o["depo"], "surum": o["surum"],
-                     "bellek": o["bellek"], "olcum": o["olcum"], "dosyalar": o["dosyalar"]})
+                     # Olculmeyen modelde bellek, dosya boyundan tahmin edilir
+                     "bellek": o["bellek"] if o["olcum"] else sum(d["boyut"] for d in o["dosyalar"]) * 2 // 10**6, "olcum": o["olcum"], "dosyalar": o["dosyalar"]})
 mhedef = K / "modeller.json"
 myeni = json.dumps({"tinyasr": olc["tinyasr"]["olcum"], "modeller": modeller}, ensure_ascii=False, indent=1) + "\n"
 if "--denetle" in sys.argv:

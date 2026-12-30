@@ -1,20 +1,20 @@
 {
  "tinyasr": {
   "uz": {
-   "wer": 37.8,
-   "hiz": 39.0
+   "wer": 9.4,
+   "hiz": 20.1
   },
   "tr": {
    "wer": 6.1,
-   "hiz": 40.4
+   "hiz": 20.9
   },
   "ar": {
    "wer": 6.8,
-   "hiz": 36.0
+   "hiz": 19.1
   },
   "ru": {
    "wer": 6.4,
-   "hiz": 47.7
+   "hiz": 25.6
   }
  },
  "modeller": [
@@ -504,7 +504,7 @@
    ],
    "depo": "csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
    "surum": "8f4d6c58c03d40bcea40043bb7120a878f2bbef6",
-   "bellek": 65,
+   "bellek": 282,
    "olcum": {},
    "dosyalar": [
     {
@@ -544,7 +544,7 @@
    ],
    "depo": "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09",
    "surum": "355f4d4884d8afd08aef04b9007a8556d7b463b2",
-   "bellek": 65,
+   "bellek": 474,
    "olcum": {},
    "dosyalar": [
     {
